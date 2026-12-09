@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>十七世紀煉金術・賢者之球</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Serif+TC:wght@500;700;900&family=Yuji+Syuku&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment-light: #f3e6cb;
+            --parchment-mid: #e6d1a7;
+            --parchment-dark: #c9ab78;
+            --ink-deep: #261911;
+            --ink-sepia: #523a28;
+            --vermilion: #a82419;
+            --gold-antique: #b8872b;
+            --gold-bright: #e3b24b;
+            --jade-alchemy: #266b5b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #1c130c;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(184, 135, 43, 0.2), transparent 65%),
+                repeating-linear-gradient(45deg, rgba(255, 240, 210, 0.02) 0px, rgba(255, 240, 210, 0.02) 2px, transparent 2px, transparent 8px);
+            color: var(--ink-deep);
+            font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 6px;
+        }
+
+        .codex-frame {
+            position: relative;
+            width: 100%;
+            max-width: 1020px;
+            background: linear-gradient(155deg, var(--parchment-light) 0%, var(--parchment-mid) 58%, var(--parchment-dark) 100%);
+            border: 4px solid var(--gold-antique);
+            border-radius: 14px;
+            box-shadow:
+                0 0 0 2px var(--ink-deep),
+                0 0 0 7px #422a15,
+                0 20px 55px rgba(0, 0, 0, 0.85),
+                inset 0 0 40px rgba(82, 58, 40, 0.35);
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1.5px solid rgba(82, 58, 40, 0.45);
+            padding-bottom: 6px;
+            gap: 8px;
+        }
+
+        .title-block h1 {
+            font-family: 'Yuji Syuku', 'Noto Serif TC', serif;
+            font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+            color: var(--ink-deep);
+            letter-spacing: 0.08em;
+            line-height: 1.2;
+        }
+
+        .title-block .subtitle {
+            font-size: 0.72rem;
+            color: var(--ink-sepia);
+            margin-top: 2px;
+        }
+
+        .seal-stamp {
+            background: var(--vermilion);
+            color: #fff6df;
+            border: 2px solid #f5d061;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-family: 'Yuji Syuku', serif;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            box-shadow: 0 2px 6px rgba(168, 36, 25, 0.5);
+            white-space: nowrap;
+        }
+
+        .scoreboard {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 8px;
+            background: rgba(66, 42, 21, 0.09);
+            border: 1.5px solid rgba(184, 135, 43, 0.65);
+            border-radius: 10px;
+            padding: 6px 12px;
+        }
+
+        .player-panel {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .player-panel.left {
+            justify-content: flex-start;
+            text-align: left;
+        }
+
+        .player-panel.right {
+            justify-content: flex-end;
+            text-align: right;
+        }
+
+        .player-badge {
+            font-weight: 900;
+            font-size: clamp(0.84rem, 1.8vw, 1rem);
+            color: var(--ink-deep);
+        }
+
+        .score-num {
+            font-family: 'Yuji Syuku', 'Noto Serif TC', serif;
+            font-size: clamp(1.35rem, 3vw, 1.85rem);
+            font-weight: 900;
+            color: var(--vermilion);
+            min-width: 34px;
+            text-align: center;
+        }
+
+        .player-panel.right .score-num {
+            color: var(--jade-alchemy);
+        }
+
+        .center-status {
+            text-align: center;
+            min-width: 215px;
+        }
+
+        #statusBanner {
+            font-size: 0.78rem;
+            font-weight: 900;
+            color: var(--ink-deep);
+        }
+
+        #comboDisplay {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--vermilion);
+            margin-top: 1px;
+        }
+
+        .chaos-bar-wrap {
+            position: relative;
+            width: 100%;
+            height: 15px;
+            background: rgba(38, 25, 17, 0.25);
+            border: 1px solid var(--gold-antique);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 3px;
+        }
+
+        #chaosFill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #b8872b, #d9381e, #f5d061);
+            transition: width 0.25s ease;
+        }
+
+        #chaosLabel {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 900;
+            color: #fffaf0;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+        }
+
+        .canvas-vessel {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 60vh;
+            border: 3px solid var(--ink-deep);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ead9b7;
+            box-shadow: inset 0 0 28px rgba(46, 28, 14, 0.45);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+
+        .announcement-toast {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-14px);
+            background: rgba(38, 25, 17, 0.92);
+            color: #f5d061;
+            border: 1.5px solid #f5d061;
+            border-radius: 999px;
+            padding: 4px 16px;
+            font-size: 0.82rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.22s ease;
+            z-index: 15;
+            white-space: nowrap;
+        }
+
+        .announcement-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .overlay-scroll {
+            position: absolute;
+            inset: 0;
+            background: rgba(24, 15, 9, 0.76);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            z-index: 25;
+            overflow-y: auto;
+        }
+
+        .overlay-scroll.hidden {
+            display: none;
+        }
+
+        .scroll-card {
+            width: 100%;
+            max-width: 720px;
+            background: linear-gradient(165deg, #f8eed9 0%, #ead5ad 100%);
+            border: 3px solid var(--gold-antique);
+            border-radius: 12px;
+            padding: 12px 16px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85), inset 0 0 20px rgba(184, 135, 43, 0.25);
+        }
+
+        .scroll-card h2 {
+            font-family: 'Yuji Syuku', 'Noto Serif TC', serif;
+            font-size: clamp(1.05rem, 2.4vw, 1.42rem);
+            color: var(--vermilion);
+            margin-bottom: 4px;
+        }
+
+        .scroll-card p {
+            font-size: 0.76rem;
+            line-height: 1.45;
+            color: var(--ink-deep);
+        }
+
+        .char-select-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 8px 0;
+            text-align: left;
+        }
+
+        .char-box {
+            background: rgba(66, 42, 21, 0.08);
+            border: 1.5px solid var(--gold-antique);
+            border-radius: 8px;
+            padding: 6px 8px;
+        }
+
+        .char-box-title {
+            font-size: 0.76rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+            color: var(--ink-deep);
+        }
+
+        .char-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+
+        .char-btn {
+            font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 5px;
+            border-radius: 6px;
+            border: 1px solid rgba(82, 58, 40, 0.45);
+            background: #f5e8cf;
+            color: var(--ink-deep);
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .char-btn.active-left {
+            background: var(--vermilion);
+            color: #fff8e7;
+            border-color: var(--gold-bright);
+            box-shadow: 0 2px 6px rgba(168, 36, 25, 0.45);
+        }
+
+        .char-btn.active-right {
+            background: var(--jade-alchemy);
+            color: #fff8e7;
+            border-color: var(--gold-bright);
+            box-shadow: 0 2px 6px rgba(38, 107, 91, 0.45);
+        }
+
+        .char-desc-text {
+            font-size: 0.68rem;
+            line-height: 1.35;
+            color: var(--ink-sepia);
+            min-height: 34px;
+        }
+
+        .rune-legend {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            margin: 6px 0 10px;
+            background: rgba(66, 42, 21, 0.08);
+            padding: 6px;
+            border-radius: 8px;
+            border: 1px solid rgba(82, 58, 40, 0.3);
+        }
+
+        .rune-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--ink-deep);
+        }
+
+        .rune-dot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 0.64rem;
+            flex-shrink: 0;
+        }
+
+        .btn-alchemy {
+            font-family: 'Noto Serif TC', 'Noto Serif JP', serif;
+            font-size: 0.78rem;
+            font-weight: 900;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1.5px solid var(--gold-antique);
+            background: linear-gradient(180deg, #f9eed7 0%, #dfc494 100%);
+            color: var(--ink-deep);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(38, 25, 17, 0.25);
+            transition: transform 0.1s ease, filter 0.12s ease;
+        }
+
+        .btn-alchemy:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        .btn-alchemy:active {
+            transform: translateY(1px);
+        }
+
+        .btn-alchemy.primary {
+            background: linear-gradient(180deg, #c93224 0%, #8e1b11 100%);
+            color: #fff6df;
+            border-color: #f5d061;
+            font-size: 0.92rem;
+            padding: 8px 20px;
+            box-shadow: 0 4px 12px rgba(168, 36, 25, 0.5);
+        }
+
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .key-hints {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 0.7rem;
+            color: var(--ink-sepia);
+            border-top: 1px dashed rgba(82, 58, 40, 0.35);
+            padding-top: 5px;
+        }
+
+        @media (max-width: 640px) {
+            .char-select-grid {
+                grid-template-columns: 1fr;
+            }
+            .rune-legend {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .scoreboard {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .player-panel.left, .player-panel.right {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="codex-frame">
+        <header class="header-bar">
+            <div class="title-block">
+                <h1 id="mainTitle">十七世紀煉金術・賢者之球</h1>
+                <div class="subtitle" id="subTitle">天球運轉與道家十二神通・宮商角徵羽古風雅樂之儀</div>
+            </div>
+            <div class="seal-stamp" id="sealStamp">太極混沌</div>
+        </header>
+
+        <section class="scoreboard">
+            <div class="player-panel left">
+                <div>
+                    <div class="player-badge" id="leftName">赤霄劍仙（壱）</div>
+                    <div style="font-size:0.7rem;color:#523a28;margin-top:2px;" id="leftRole">劍氣弧線・奧義【萬劍歸宗】</div>
+                </div>
+                <div class="score-num" id="scoreLeftDisplay">零</div>
+            </div>
+
+            <div class="center-status">
+                <div id="statusBanner">煉成陣待機中・七星決勝</div>
+                <div id="comboDisplay">煉丹連擊：零連・【凡胎】</div>
+                <div class="chaos-bar-wrap">
+                    <div id="chaosFill"></div>
+                    <div id="chaosLabel">太極混沌氣運：零割</div>
+                </div>
+            </div>
+
+            <div class="player-panel right">
+                <div class="score-num" id="scoreRightDisplay">零</div>
+                <div>
+                    <div class="player-badge" id="rightName">丹鼎道長（弐）</div>
+                    <div style="font-size:0.7rem;color:#523a28;margin-top:2px;" id="rightRole">三昧真火・奧義【九轉金丹】</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="canvas-vessel" id="canvasVessel">
+            <canvas id="alchemyCanvas"></canvas>
+            <div class="announcement-toast" id="toastBanner">三昧真火・烈焰加速！</div>
+
+            <div class="overlay-scroll" id="overlayScreen">
+                <div class="scroll-card">
+                    <h2 id="overlayTitle">賢者之石・宗師擇道與十二神通儀</h2>
+                    <p id="overlayDesc">
+                        擇定各自煉金宗師！連擊積攢「奧義真元」，發動【破邪一閃】即刻釋放宗師絕學！<br>
+                        每次奪星更將觸發專屬動態水墨演武過場動畫，率先奪得「七星」者登臨大道！
+                    </p>
+
+                    <div class="char-select-grid">
+                        <div class="char-box">
+                            <div class="char-box-title" id="selectLeftTitle">【壱方】擇定宗師：</div>
+                            <div class="char-options" id="leftCharOptions">
+                                <button class="char-btn active-left" data-char="sword">赤霄劍仙</button>
+                                <button class="char-btn" data-char="alchemist">丹鼎道長</button>
+                                <button class="char-btn" data-char="astrologer">星盤陰陽師</button>
+                                <button class="char-btn" data-char="thunder">雷部天尊</button>
+                            </div>
+                            <div class="char-desc-text" id="leftCharDesc">特性：回擊賦予靈球劍氣弧線並召喚護體仙劍。奧義：萬劍歸宗齊射。</div>
+                        </div>
+                        <div class="char-box">
+                            <div class="char-box-title" id="selectRightTitle">【弐方】擇定宗師：</div>
+                            <div class="char-options" id="rightCharOptions">
+                                <button class="char-btn" data-char="sword">赤霄劍仙</button>
+                                <button class="char-btn active-right" data-char="alchemist">丹鼎道長</button>
+                                <button class="char-btn" data-char="astrologer">星盤陰陽師</button>
+                                <button class="char-btn" data-char="thunder">雷部天尊</button>
+                            </div>
+                            <div class="char-desc-text" id="rightCharDesc">特性：回擊附加三昧真火加速並煉成神通符。奧義：九轉金丹分身。</div>
+                        </div>
+                    </div>
+
+                    <div class="rune-legend">
+                        <div class="rune-item"><span class="rune-dot" style="background:#b91c1c;">劍</span><span id="legendSword">御劍術陣</span></div>
+                        <div class="rune-item"><span class="rune-dot" style="background:#d9381e;">火</span><span id="legendFire">三昧真火</span></div>
+                        <div class="rune-item"><span class="rune-dot" style="background:#1e5f8a;">水</span><span id="legendWater">萬象分身</span></div>
+                        <div class="rune-item"><span class="rune-dot" style="background:#2d7a53;">風</span><span id="legendWind">乾坤逆轉</span></div>
+                        <div class="rune-item"><span class="rune-dot" style="background:#6d28d9;">雷</span><span id="legendThunder">九天雷劫</span></div>
+                        <div class="rune-item"><span class="rune-dot" style="background:#b8872b;">金</span><span id="legendMetal">玄武金鐘</span></div>
+                        <div class="rune-item"><span class="rune-dot" style="background:#312e81;">吸</span><span id="legendVoid">吸星黑洞</span></div>
+                        <div class="rune-item"><span class="rune-dot" style="background:#ea580c;">隕</span><span id="legendMeteor">星隕火雨</span></div>
+                        <div class="rune-item"><span class="rune-dot" style="background:#0f766e;">門</span><span id="legendPortal">陰陽蟲洞</span></div>
+                        <div class="rune-item"><span class="rune-dot" style="background:#ca8a04;">巨</span><span id="legendGiant">巨靈金丹</span></div>
+                        <div class="rune-item"><span class="rune-dot" style="background:#0369a1;">緩</span><span id="legendSlow">太極緩時</span></div>
+                        <div class="rune-item"><span class="rune-dot" style="background:#991b1b;">爆</span><span id="legendMine">連環爆符</span></div>
+                    </div>
+
+                    <button class="btn-alchemy primary" id="btnStartOverlay">▶ 開始對決・開局（対戦開始）</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="controls-bar">
+            <div class="btn-group">
+                <button class="btn-alchemy primary" id="btnMainPlay">▶ 開始對決</button>
+                <button class="btn-alchemy" id="btnMode">對戰：雙人同屏對決</button>
+                <button class="btn-alchemy" id="btnDifficulty">機巧靈智：中階賢者</button>
+                <button class="btn-alchemy" id="btnReset">重啟煉成陣</button>
+            </div>
+            <div class="btn-group">
+                <button class="btn-alchemy" id="btnMusic">🎵 古風四重奏：開</button>
+                <button class="btn-alchemy" id="btnSound">🔊 編鐘音效：開</button>
+                <button class="btn-alchemy" id="btnLang">言語：中文／日本語</button>
+            </div>
+        </footer>
+
+        <div class="key-hints">
+            <span id="hintLeft">【壱方】上下移動：左手上移／下移鍵 ｜ 破邪一閃（滿氣放奧義）：右推進鍵或雙擊左半場</span>
+            <span id="hintRight">【弐方】上下移動：方向上／下鍵 ｜ 破邪一閃（滿氣放奧義）：方向左鍵或雙擊右半場</span>
+        </div>
+    </main>
+
+    <script>
+        // 1. 中日雙語古典文本字典
+        const I18N = {
+            zh: {
+                mainTitle: "十七世紀煉金術・賢者之球",
+                subTitle: "天球運轉與道家十二神通・宮商角徵羽古風雅樂之儀",
+                sealStamp: "太極混沌",
+                btnMainStart: "▶ 開始對決",
+                btnMainPause: "⏸ 暫停儀式",
+                btnMainResume: "▶ 繼續對決",
+                modePvp: "對戰：雙人同屏對決",
+                modeAi: "對戰：單人挑戰機巧人形",
+                diffList: ["機巧靈智：初學學徒", "機巧靈智：中階賢者", "機巧靈智：大煉金術師"],
+                btnReset: "重啟煉成陣",
+                musicOn: "🎵 古風四重奏：開",
+                musicOff: "🔇 古風四重奏：閉",
+                soundOn: "🔊 編鐘音效：開",
+                soundOff: "🔇 編鐘音效：閉",
+                selectLeftTitle: "【壱方】擇定宗師：",
+                selectRightTitle: "【弐方】擇定宗師：",
+                characters: {
+                    sword: {
+                        name: "赤霄劍仙",
+                        role: "劍氣弧線・奧義【萬劍歸宗】",
+                        desc: "特性：回擊賦予靈球劍氣弧線並召喚護體仙劍。奧義：萬劍歸宗齊射。",
+                        ultName: "奧義・萬劍歸宗！",
+                        cutsceneQuote: "「一劍破萬法！縱使賢者之石亦難擋我赤霄鋒芒！」"
+                    },
+                    alchemist: {
+                        name: "丹鼎道長",
+                        role: "三昧真火・奧義【九轉金丹】",
+                        desc: "特性：回擊附加三昧真火加速並煉成神通符。奧義：九轉金丹分身。",
+                        ultName: "奧義・九轉金丹！",
+                        cutsceneQuote: "「以天地為丹爐，以陰陽為炭火！金丹大道已成！」"
+                    },
+                    astrologer: {
+                        name: "星盤陰陽師",
+                        role: "乾坤折返・奧義【太極星移】",
+                        desc: "特性：靈球飛行途中有機率空間折返並御銅鏡。奧義：太極星移逆轉。",
+                        ultName: "奧義・太極星移！",
+                        cutsceneQuote: "「星辰輪轉，乾坤倒懸！汝可曾看透此局之變？」"
+                    },
+                    thunder: {
+                        name: "雷部天尊",
+                        role: "紫電瞬擊・奧義【九霄神雷】",
+                        desc: "特性：打出超高速紫電球並麻痺縮小敵符。奧義：九霄神雷轟頂。",
+                        ultName: "奧義・九霄神雷！",
+                        cutsceneQuote: "「九天應元雷聲普化！神雷之下，萬邪俱滅！」"
+                    }
+                },
+                cutsceneSubtitle: "【星辰奪取・宗師演武】",
+                statusIdle: "煉成陣待機中・七星決勝",
+                statusPlaying: "煉成進行中・陰陽氣運流轉",
+                statusPaused: "儀式暫停中",
+                comboPrefix: "煉丹連擊：",
+                comboSuffix: "連・",
+                chaosLabelPrefix: "太極混沌氣運：",
+                chaosFull: "氣運沸騰！太極混沌劫降臨！",
+                overlayTitle: "賢者之石・宗師擇道與十二神通儀",
+                overlayDesc: "擇定各自煉金宗師！連擊積攢「奧義真元」，發動【破邪一閃】即刻釋放宗師絕學！<br>每次奪星更將觸發專屬動態水墨演武過場動畫，率先奪得「七星」者登臨大道！",
+                legendSword: "御劍術陣",
+                legendFire: "三昧真火",
+                legendWater: "萬象分身",
+                legendWind: "乾坤逆轉",
+                legendThunder: "九天雷劫",
+                legendMetal: "玄武金鐘",
+                legendVoid: "吸星黑洞",
+                legendMeteor: "星隕火雨",
+                legendPortal: "陰陽蟲洞",
+                legendGiant: "巨靈金丹",
+                legendSlow: "太極緩時",
+                legendMine: "連環爆符",
+                btnStart: "▶ 開始對決・開局（対戦開始）",
+                btnRestart: "▶ 再度開啟煉成大陣",
+                winLeft: "壱方宗師登臨大道・七星圓滿！",
+                winRightPvp: "弐方宗師登臨大道・七星圓滿！",
+                winRightAi: "機巧人形煉成完畢・賢者之石歸位！",
+                winDesc: "陰陽調和，丹成九轉！點擊下方按鈕即可重新開啟下一場對決。",
+                hintLeft: "【壱方】上下移動：左手上移／下移鍵 ｜ 破邪一閃（滿氣放奧義）：右推進鍵或雙擊左半場",
+                hintRight: "【弐方】上下移動：方向上／下鍵 ｜ 破邪一閃（滿氣放奧義）：方向左鍵或雙擊右半場",
+                realms: ["【凡胎】", "【築基】", "【金丹】", "【元嬰】", "【化神】", "【渡劫大乘】"],
+                realmAdvance: "境界突破！晉升",
+                parryShout: "破邪一閃！劍氣貫穿！",
+                weatherBlood: "天象異變・血月魔潮降臨！",
+                weatherSwords: "天象異變・萬劍歸宗劍塚噴發！",
+                weatherThunder: "天象異變・九霄雷暴落雷劈斬！",
+                announce: {
+                    sword: "御劍術陣・召喚護體仙劍！",
+                    fire: "三昧真火・烈焰極速衝擊！",
+                    water: "萬象分身・三球齊飛亂舞！",
+                    wind: "乾坤逆轉・八卦空間折返！",
+                    thunder: "九天雷劫・神雷麻痺敵符！",
+                    metal: "玄武金鐘・護符倍寬神盾！",
+                    void: "吸星大法・中央黑洞引力陣！",
+                    meteor: "星隕火雨・天降焚天隕石！",
+                    portal: "陰陽蟲洞・乾坤空間傳送門！",
+                    giant: "巨靈金丹・十倍巨球碾壓！",
+                    slow: "太極緩時・敵陣時間遲滯！",
+                    mine: "連環爆符・敵陣佈下雷火地雷！",
+                    taiji: "太極混沌劫・諸天異象齊發！"
+                },
+                digits: ["零", "壱", "弐", "参", "肆", "伍", "陸", "漆", "捌", "玖", "拾"]
+            },
+            jp: {
+                mainTitle: "十七世紀錬金術・賢者の球",
+                subTitle: "天球運行と道家十二神通・宮商角徵羽古風雅楽の儀",
+                sealStamp: "太極混沌",
+                btnMainStart: "▶ 対戦開始",
+                btnMainPause: "⏸ 儀式一時停止",
+                btnMainResume: "▶ 対戦再開",
+                modePvp: "対戦：二人同時対決",
+                modeAi: "対戦：単人対決・自動人形",
+                diffList: ["機巧霊智：初学徒弟", "機巧霊智：中階賢者", "機巧霊智：大錬金術師"],
+                btnReset: "錬成陣再構築",
+                musicOn: "🎵 古風四重奏：入",
+                musicOff: "🔇 古風四重奏：切",
+                soundOn: "🔊 編鐘音效：入",
+                soundOff: "🔇 編鐘音效：切",
+                selectLeftTitle: "【壱方】宗師選択：",
+                selectRightTitle: "【弐方】宗師選択：",
+                characters: {
+                    sword: {
+                        name: "赤霄剣仙",
+                        role: "剣気弧線・奥義【万剣帰宗】",
+                        desc: "特性：打球に鋭い剣気弧線を与え護身剣を召喚。奥義：万剣斉射。",
+                        ultName: "奥義・万剣帰宗！",
+                        cutsceneQuote: "「一剣破万法！賢者の石も我が刃の糧となれ！」"
+                    },
+                    alchemist: {
+                        name: "丹鼎道長",
+                        role: "三昧真火・奥義【九転金丹】",
+                        desc: "特性：打球に真火を纏わせ神通符を錬成。奥義：九転分身巨丹。",
+                        ultName: "奥義・九転金丹！",
+                        cutsceneQuote: "「天地を炉と為し、陰陽を炭と為す！丹成れり！」"
+                    },
+                    astrologer: {
+                        name: "星盤陰陽師",
+                        role: "乾坤折返・奥義【太極星移】",
+                        desc: "特性：霊球の軌道を空間転移させ銅鏡を操る。奥義：太極反転陣。",
+                        ultName: "奥義・太極星移！",
+                        cutsceneQuote: "「星辰は巡り、因果は逆転す！汝にこの軌道が読めるか？」"
+                    },
+                    thunder: {
+                        name: "雷部天尊",
+                        role: "紫電瞬撃・奥義【九霄神雷】",
+                        desc: "特性：超高速の雷撃球を放ち敵符を痺れさせる。奥義：九霄落雷。",
+                        ultName: "奥義・九霄神雷！",
+                        cutsceneQuote: "「九天の雷霆よ、邪を砕け！一瞬の閃光に散れ！」"
+                    }
+                },
+                cutsceneSubtitle: "【星辰奪取・宗師演武】",
+                statusIdle: "錬成陣待機中・七星先取",
+                statusPlaying: "錬成進行中・陰陽気運流転",
+                statusPaused: "儀式一時停止中",
+                comboPrefix: "錬丹連撃：",
+                comboSuffix: "連・",
+                chaosLabelPrefix: "太極混沌気運：",
+                chaosFull: "気運沸騰！太極混沌劫降臨！",
+                overlayTitle: "賢者の石・宗師擇道と十二神通儀",
+                overlayDesc: "各自の錬金宗師を選択せよ！連撃で【奥義真元】を溜め、「破邪一閃」で宗師奥義が炸裂！<br>星を奪う度に豪華な水墨演武カットインが発動！先に「七星」を制した者が勝者となる！",
+                legendSword: "御剣術陣",
+                legendFire: "三昧真火",
+                legendWater: "万象分身",
+                legendWind: "乾坤逆転",
+                legendThunder: "九天雷劫",
+                legendMetal: "玄武金鐘",
+                legendVoid: "吸星黒洞",
+                legendMeteor: "星隕火雨",
+                legendPortal: "陰陽虫洞",
+                legendGiant: "巨霊金丹",
+                legendSlow: "太極緩時",
+                legendMine: "連環爆符",
+                btnStart: "▶ 対戦開始・開局（開始對決）",
+                btnRestart: "▶ 再度錬成大陣を開く",
+                winLeft: "壱方宗師大道成就・七星円満！",
+                winRightPvp: "弐方宗師大道成就・七星円満！",
+                winRightAi: "自動人形錬成完了・賢者の石帰還！",
+                winDesc: "陰陽調和し、九転金丹成れり！下のボタンより次の対決を開始できます。",
+                hintLeft: "【壱方】上下移動：左手上／下キー ｜ 破邪一閃（満気奥義）：右推進キー又は左半面ダブルタップ",
+                hintRight: "【弐方】上下移動：方向上／下キー ｜ 破邪一閃（満気奥義）：方向左キー又は右半面ダブルタップ",
+                realms: ["【凡胎】", "【築基】", "【金丹】", "【元嬰】", "【化神】", "【渡劫大乗】"],
+                realmAdvance: "境界突破！昇格",
+                parryShout: "破邪一閃！剣気貫通！",
+                weatherBlood: "天象異変・血月魔潮降臨！",
+                weatherSwords: "天象異変・万剣帰宗剣塚噴発！",
+                weatherThunder: "天象異変・九霄雷暴落雷劈斬！",
+                announce: {
+                    sword: "御剣術陣・護身仙剣召喚！",
+                    fire: "三昧真火・烈焔極速衝撃！",
+                    water: "万象分身・三球斉飛乱舞！",
+                    wind: "乾坤逆転・八卦空間折返！",
+                    thunder: "九天雷劫・神雷敵符麻痺！",
+                    metal: "玄武金鐘・護符倍幅神盾！",
+                    void: "吸星大法・中央黒洞引力陣！",
+                    meteor: "星隕火雨・天降焚天隕石！",
+                    portal: "陰陽虫洞・乾坤空間転送門！",
+                    giant: "巨霊金丹・十倍巨球粉砕！",
+                    slow: "太極緩時・敵陣時間遅延！",
+                    mine: "連環爆符・敵陣雷火地雷陣！",
+                    taiji: "太極混沌劫・諸天異象斉発！"
+                },
+                digits: ["零", "壱", "弐", "参", "肆", "伍", "陸", "漆", "捌", "玖", "拾"]
+            }
+        };
+
+        // 2. 遊戲核心狀態
+        let currentLang = 'zh';
+        let gameMode = 'pvp';
+        let difficulty = 2;
+        let gameState = 'idle'; // 'idle' | 'playing' | 'paused' | 'cutscene' | 'gameover'
+        const WINNING_SCORE = 7;
+
+        let leftCharId = 'sword';
+        let rightCharId = 'alchemist';
+        let cutsceneData = null;
+
+        let scoreLeft = 0;
+        let scoreRight = 0;
+        let rallyCombo = 0;
+        let hitStopTimer = 0;
+        let chaosEnergy = 0;
+        let chaosStormTimer = 0;
+        let screenShake = 0;
+        let lightningFlash = 0;
+        let lightningBolt = null;
+
+        // 天象異變系統
+        let activeWeather = null;
+        let weatherTimer = 14.0;
+
+        // 場上動態實體
+        let balls = [];
+        let elementOrbs = [];
+        let particles = [];
+        let shockwaves = [];
+        let floatingRunes = [];
+        let baguaMirrors = [];
+        let spiritSwords = [];
+        let swordSlashes = [];
+        let meteors = [];
+        let portals = [];
+        let runeMines = [];
+        let alchemyAngle = 0;
+
+        // 傳統中國五聲音階古風四重奏音效引擎
+        let audioCtx = null;
+        let soundEnabled = true;
+        let musicEnabled = true;
+        let musicScheduler = null;
+        let musicStep = 0;
+
+        const PENTATONIC_SCALE = [
+            130.81, 146.83, 164.81, 196.00, 220.00,
+            261.63, 293.66, 329.63, 392.00, 440.00,
+            523.25, 587.33, 659.25, 783.99, 880.00
+        ];
+
+        const MELODY_PATTERN = [
+            7, 8, 9, 7, 10, 9, 8, 7,
+            5, 7, 8, 9, 8, 7, 5, 4,
+            7, 9, 10, 12, 10, 9, 8, 9,
+            10, 9, 8, 7, 5, 4, 5, 7
+        ];
+
+        const FLUTE_PATTERN = [
+            12, -1, 13, 14, -1, 12, 10, -1,
+            9, -1, 10, 12, -1, 9, 8, -1,
+            10, -1, 12, 14, -1, 13, 12, -1,
+            10, 9, 8, -1, 7, -1, -1, -1
+        ];
+
+        const BASS_PATTERN = [
+            0, -1, 2, -1, 3, -1, 4, -1,
+            0, -1, 3, -1, 2, -1, 1, -1
+        ];
+
+        function initAudioContext() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (e) {}
+        }
+
+        function playGuzhengPluck(freq, duration = 1.1, gainVal = 0.06) {
+            if (!audioCtx || (!musicEnabled && !soundEnabled)) return;
+            const now = audioCtx.currentTime;
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc1.type = 'triangle';
+            osc2.type = 'sine';
+            osc1.frequency.setValueAtTime(freq, now);
+            osc2.frequency.setValueAtTime(freq * 2, now);
+            osc1.frequency.exponentialRampToValueAtTime(freq * 1.006, now + 0.18);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(freq * 5.2, now);
+            filter.frequency.exponentialRampToValueAtTime(freq * 1.3, now + duration);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(gainVal, now + 0.014);
+            gain.gain.exponentialRampToValueAtTime(0.0005, now + duration);
+
+            osc1.connect(filter);
+            osc2.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration);
+            osc2.stop(now + duration);
+        }
+
+        function playBambooFlute(freq, duration = 0.65, gainVal = 0.036) {
+            if (!audioCtx || !musicEnabled) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq * 0.985, now);
+            osc.frequency.exponentialRampToValueAtTime(freq, now + 0.09);
+
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(5.5, now);
+            lfoGain.gain.setValueAtTime(freq * 0.012, now);
+            lfo.connect(lfoGain);
+            lfoGain.connect(osc.frequency);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(gainVal, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0006, now + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            lfo.start(now);
+            osc.stop(now + duration);
+            lfo.stop(now + duration);
+        }
+
+        function playTangDrum(isAccent = false) {
+            if (!audioCtx || (!musicEnabled && !soundEnabled)) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(isAccent ? 128 : 94, now);
+            osc.frequency.exponentialRampToValueAtTime(38, now + 0.24);
+
+            gain.gain.setValueAtTime(isAccent ? 0.09 : 0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.27);
+        }
+
+        function startTraditionalMusic() {
+            if (musicScheduler) clearTimeout(musicScheduler);
+            function tick() {
+                if (musicEnabled && audioCtx && audioCtx.state === 'running') {
+                    const intensity = Math.min(1, chaosEnergy / 100 + rallyCombo * 0.045);
+                    const noteIdx = MELODY_PATTERN[musicStep % MELODY_PATTERN.length];
+                    playGuzhengPluck(PENTATONIC_SCALE[noteIdx], 0.95, 0.05);
+
+                    const fluteIdx = FLUTE_PATTERN[musicStep % FLUTE_PATTERN.length];
+                    if (fluteIdx >= 0 && (musicStep % 2 === 0 || intensity > 0.3)) {
+                        playBambooFlute(PENTATONIC_SCALE[fluteIdx], 0.62, 0.03);
+                    }
+
+                    if (musicStep % 2 === 0) {
+                        const bassIdx = BASS_PATTERN[(musicStep / 2) % BASS_PATTERN.length];
+                        if (bassIdx >= 0) playGuzhengPluck(PENTATONIC_SCALE[bassIdx], 1.4, 0.048);
+                    }
+
+                    if (musicStep % 4 === 0) playTangDrum(true);
+                    else if (intensity > 0.45 && musicStep % 2 === 1) playTangDrum(false);
+
+                    musicStep++;
+                }
+                const tempoScale = 1 - Math.min(0.35, (chaosEnergy / 100) * 0.2 + rallyCombo * 0.015);
+                musicScheduler = setTimeout(tick, Math.max(210, 355 * tempoScale));
+            }
+            tick();
+        }
+
+        function playAlchemicalTone(type, comboRank = 0) {
+            if (!soundEnabled) return;
+            initAudioContext();
+            if (!audioCtx) return;
+
+            try {
+                const now = audioCtx.currentTime;
+                if (type === 'paddle') {
+                    const scaleIdx = Math.min(PENTATONIC_SCALE.length - 1, 5 + (comboRank % 10));
+                    playGuzhengPluck(PENTATONIC_SCALE[scaleIdx], 0.48, 0.09);
+                } else if (type === 'parrySwing') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(160, now + 0.14);
+                    gain.gain.setValueAtTime(0.065, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.16);
+                } else if (type === 'perfectParry') {
+                    playTangDrum(true);
+                    [523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => {
+                        setTimeout(() => playGuzhengPluck(f, 0.72, 0.085), idx * 24);
+                    });
+                } else if (type === 'wall') {
+                    playGuzhengPluck(196.00, 0.28, 0.05);
+                } else if (type === 'element') {
+                    playGuzhengPluck(587.33, 0.65, 0.075);
+                    setTimeout(() => playGuzhengPluck(880.00, 0.85, 0.075), 55);
+                } else if (type === 'taiji') {
+                    playTangDrum(true);
+                    [261.63, 329.63, 392.00, 523.25, 659.25, 783.99].forEach((f, idx) => {
+                        setTimeout(() => playGuzhengPluck(f, 1.15, 0.075), idx * 42);
+                    });
+                } else if (type === 'score') {
+                    playTangDrum(true);
+                    [392.00, 329.63, 261.63].forEach((f, idx) => {
+                        setTimeout(() => playGuzhengPluck(f, 0.75, 0.08), idx * 90);
+                    });
+                } else if (type === 'win') {
+                    [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => {
+                        setTimeout(() => playGuzhengPluck(f, 1.35, 0.085), idx * 80);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // 3. 畫布與響應式解析度管理
+        const canvas = document.getElementById('alchemyCanvas');
+        const ctx = canvas.getContext('2d');
+        const vessel = document.getElementById('canvasVessel');
+
+        let logicalWidth = 960;
+        let logicalHeight = 540;
+
+        const leftPaddle = {
+            x: 28,
+            baseX: 28,
+            y: 220,
+            width: 14,
+            baseHeight: 96,
+            height: 96,
+            ultCharge: 0,
+            shieldTimer: 0,
+            paralyzeTimer: 0,
+            timeSlowTimer: 0,
+            parryWindow: 0,
+            parryCooldown: 0,
+            dashOffset: 0,
+            color: '#a82419',
+            glowColor: '#e63e2e'
+        };
+
+        const rightPaddle = {
+            x: 918,
+            baseX: 918,
+            y: 220,
+            width: 14,
+            baseHeight: 96,
+            height: 96,
+            ultCharge: 0,
+            shieldTimer: 0,
+            paralyzeTimer: 0,
+            timeSlowTimer: 0,
+            parryWindow: 0,
+            parryCooldown: 0,
+            dashOffset: 0,
+            color: '#266b5b',
+            glowColor: '#3ea88f',
+            aiTargetY: 270,
+            aiReactionTimer: 0
+        };
+
+        function resizeCanvas() {
+            const rect = vessel.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const prevW = logicalWidth;
+            const prevH = logicalHeight;
+
+            logicalWidth = Math.max(320, rect.width);
+            logicalHeight = Math.max(180, rect.height);
+
+            canvas.width = Math.round(logicalWidth * dpr);
+            canvas.height = Math.round(logicalHeight * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const scaleX = logicalWidth / prevW;
+            const scaleY = logicalHeight / prevH;
+
+            leftPaddle.baseX = Math.max(16, logicalWidth * 0.032);
+            leftPaddle.x = leftPaddle.baseX + leftPaddle.dashOffset;
+            rightPaddle.baseX = logicalWidth - leftPaddle.baseX - rightPaddle.width;
+            rightPaddle.x = rightPaddle.baseX - rightPaddle.dashOffset;
+
+            leftPaddle.baseHeight = Math.max(60, logicalHeight * 0.185);
+            rightPaddle.baseHeight = Math.max(60, logicalHeight * 0.185);
+            updatePaddleDimension(leftPaddle);
+            updatePaddleDimension(rightPaddle);
+
+            leftPaddle.y = Math.min(Math.max(0, leftPaddle.y * scaleY), logicalHeight - leftPaddle.height);
+            rightPaddle.y = Math.min(Math.max(0, rightPaddle.y * scaleY), logicalHeight - rightPaddle.height);
+
+            balls.forEach(b => {
+                b.x *= scaleX;
+                b.y *= scaleY;
+            });
+            elementOrbs.forEach(o => {
+                o.x *= scaleX;
+                o.y *= scaleY;
+            });
+            portals.forEach(p => {
+                p.x *= scaleX;
+                p.y *= scaleY;
+            });
+            runeMines.forEach(m => {
+                m.x *= scaleX;
+                m.y *= scaleY;
+            });
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // 4. 界面同步與工具函式
+        function formatChineseNumber(num) {
+            const digits = I18N[currentLang].digits;
+            if (num >= 0 && num < digits.length) return digits[num];
+            return String(num);
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('scoreLeftDisplay').textContent = formatChineseNumber(scoreLeft);
+            document.getElementById('scoreRightDisplay').textContent = formatChineseNumber(scoreRight);
+        }
+
+        function getRealmIndex(combo) {
+            if (combo >= 15) return 5;
+            if (combo >= 11) return 4;
+            if (combo >= 7) return 3;
+            if (combo >= 4) return 2;
+            if (combo >= 2) return 1;
+            return 0;
+        }
+
+        function updateComboUI(checkAdvance = false) {
+            const t = I18N[currentLang];
+            const rIdx = getRealmIndex(rallyCombo);
+            const realmText = t.realms[rIdx];
+            document.getElementById('comboDisplay').textContent =
+                `${t.comboPrefix}${formatChineseNumber(rallyCombo)}${t.comboSuffix}${realmText}`;
+
+            if (checkAdvance && [2, 4, 7, 11, 15].includes(rallyCombo)) {
+                announceTransmutation(`${t.realmAdvance}${realmText}`);
+            }
+        }
+
+        function updateChaosUI() {
+            const t = I18N[currentLang];
+            const clamped = Math.min(100, Math.max(0, Math.round(chaosEnergy)));
+            document.getElementById('chaosFill').style.width = `${clamped}%`;
+            if (chaosStormTimer > 0) {
+                document.getElementById('chaosLabel').textContent = t.chaosFull;
+            } else {
+                const tenths = Math.floor(clamped / 10);
+                document.getElementById('chaosLabel').textContent = `${t.chaosLabelPrefix}${formatChineseNumber(tenths)}割`;
+            }
+        }
+
+        function updateMainPlayButton() {
+            const t = I18N[currentLang];
+            const btn = document.getElementById('btnMainPlay');
+            if (gameState === 'playing' || gameState === 'cutscene') {
+                btn.textContent = t.btnMainPause;
+            } else if (gameState === 'paused') {
+                btn.textContent = t.btnMainResume;
+            } else {
+                btn.textContent = t.btnMainStart;
+            }
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const t = I18N[lang];
+            document.getElementById('mainTitle').textContent = t.mainTitle;
+            document.getElementById('subTitle').textContent = t.subTitle;
+            document.getElementById('sealStamp').textContent = t.sealStamp;
+
+            document.getElementById('btnMode').textContent = gameMode === 'pvp' ? t.modePvp : t.modeAi;
+            document.getElementById('btnDifficulty').textContent = t.diffList[difficulty - 1];
+            document.getElementById('btnReset').textContent = t.btnReset;
+            document.getElementById('btnMusic').textContent = musicEnabled ? t.musicOn : t.musicOff;
+            document.getElementById('btnSound').textContent = soundEnabled ? t.soundOn : t.soundOff;
+
+            const lChar = t.characters[leftCharId];
+            const rChar = t.characters[rightCharId];
+            document.getElementById('leftName').textContent = `${lChar.name}（壱）`;
+            document.getElementById('leftRole').textContent = lChar.role;
+            document.getElementById('rightName').textContent = gameMode === 'ai'
+                ? `${rChar.name}・機巧（弐）`
+                : `${rChar.name}（弐）`;
+            document.getElementById('rightRole').textContent = rChar.role;
+
+            document.getElementById('selectLeftTitle').textContent = t.selectLeftTitle;
+            document.getElementById('selectRightTitle').textContent = t.selectRightTitle;
+            document.getElementById('leftCharDesc').textContent = lChar.desc;
+            document.getElementById('rightCharDesc').textContent = rChar.desc;
+
+            document.querySelectorAll('#leftCharOptions .char-btn').forEach(btn => {
+                const cid = btn.getAttribute('data-char');
+                btn.textContent = t.characters[cid].name;
+                btn.classList.toggle('active-left', cid === leftCharId);
+            });
+            document.querySelectorAll('#rightCharOptions .char-btn').forEach(btn => {
+                const cid = btn.getAttribute('data-char');
+                btn.textContent = t.characters[cid].name;
+                btn.classList.toggle('active-right', cid === rightCharId);
+            });
+
+            document.getElementById('legendSword').textContent = t.legendSword;
+            document.getElementById('legendFire').textContent = t.legendFire;
+            document.getElementById('legendWater').textContent = t.legendWater;
+            document.getElementById('legendWind').textContent = t.legendWind;
+            document.getElementById('legendThunder').textContent = t.legendThunder;
+            document.getElementById('legendMetal').textContent = t.legendMetal;
+            document.getElementById('legendVoid').textContent = t.legendVoid;
+            document.getElementById('legendMeteor').textContent = t.legendMeteor;
+            document.getElementById('legendPortal').textContent = t.legendPortal;
+            document.getElementById('legendGiant').textContent = t.legendGiant;
+            document.getElementById('legendSlow').textContent = t.legendSlow;
+            document.getElementById('legendMine').textContent = t.legendMine;
+            document.getElementById('btnStartOverlay').textContent = gameState === 'gameover' ? t.btnRestart : t.btnStart;
+            document.getElementById('hintLeft').textContent = t.hintLeft;
+            document.getElementById('hintRight').textContent = t.hintRight;
+
+            if (gameState === 'idle') document.getElementById('statusBanner').textContent = t.statusIdle;
+            else if (gameState === 'playing') document.getElementById('statusBanner').textContent = t.statusPlaying;
+            else if (gameState === 'paused') document.getElementById('statusBanner').textContent = t.statusPaused;
+
+            updateMainPlayButton();
+            updateScoreDisplay();
+            updateComboUI(false);
+            updateChaosUI();
+        }
+
+        let toastTimeout = null;
+        function announceTransmutation(text) {
+            const toast = document.getElementById('toastBanner');
+            toast.textContent = text;
+            toast.classList.add('show');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 2100);
+        }
+
+        function triggerScreenShake() {
+            screenShake = 8;
+        }
+
+        // 5. 實體生成與破邪一閃、御劍、宗師奧義邏輯
+        function updatePaddleDimension(paddle) {
+            let mult = 1.0;
+            if (paddle.shieldTimer > 0) mult *= 1.65;
+            if (paddle.paralyzeTimer > 0) mult *= 0.62;
+            paddle.height = paddle.baseHeight * mult;
+        }
+
+        function summonSpiritSwords(owner, count = 2, duration = 12.0) {
+            for (let i = 0; i < count; i++) {
+                spiritSwords.push({
+                    owner,
+                    angle: (Math.PI * 2 / count) * i + Math.random(),
+                    orbitR: 48 + i * 11,
+                    life: duration,
+                    hitCooldown: 0
+                });
+            }
+        }
+
+        function triggerPaddleParry(side) {
+            if (gameState !== 'playing') return;
+            const paddle = side === 'left' ? leftPaddle : rightPaddle;
+            if (paddle.parryCooldown > 0 || paddle.paralyzeTimer > 0) return;
+
+            paddle.parryWindow = 0.26;
+            paddle.parryCooldown = 0.6;
+            paddle.dashOffset = 20;
+            playAlchemicalTone('parrySwing');
+
+            const startX = paddle.x + (side === 'left' ? paddle.width : 0);
+            const startY = paddle.y + paddle.height / 2;
+            spawnShockwave(startX, startY, side === 'left' ? '#f5d061' : '#63e6a4', 68);
+
+            if (paddle.ultCharge >= 100) {
+                triggerCharacterUltimate(side);
+            }
+
+            swordSlashes.push({
+                owner: side,
+                x: startX,
+                y: startY,
+                vx: side === 'left' ? 780 : -780,
+                radius: 36,
+                life: 1.15,
+                color: side === 'left' ? '#e63e2e' : '#3ea88f',
+                glow: side === 'left' ? '#f5d061' : '#63e6a4'
+            });
+        }
+
+        function triggerCharacterUltimate(side) {
+            const t = I18N[currentLang];
+            const paddle = side === 'left' ? leftPaddle : rightPaddle;
+            const enemy = side === 'left' ? rightPaddle : leftPaddle;
+            const charId = side === 'left' ? leftCharId : rightCharId;
+            const charSpec = t.characters[charId];
+
+            paddle.ultCharge = 0;
+            playAlchemicalTone('taiji');
+            triggerScreenShake();
+            announceTransmutation(`【${charSpec.name}】${charSpec.ultName}`);
+            const px = paddle.x + paddle.width / 2;
+            const py = paddle.y + paddle.height / 2;
+            spawnShockwave(px, py, '#f5d061', 190);
+            spawnParticles(px, py, '#ffe169', 42);
+            spawnFloatingRune(px + (side === 'left' ? 48 : -48), py - 24, charSpec.ultName, side === 'left' ? '#a82419' : '#266b5b');
+
+            if (charId === 'sword') {
+                summonSpiritSwords(side, 4, 15.0);
+                [-75, 0, 75].forEach(offsetY => {
+                    swordSlashes.push({
+                        owner: side,
+                        x: px,
+                        y: Math.min(Math.max(30, py + offsetY), logicalHeight - 30),
+                        vx: side === 'left' ? 920 : -920,
+                        radius: 42,
+                        life: 1.3,
+                        color: '#e63e2e',
+                        glow: '#f5d061'
+                    });
+                });
+            } else if (charId === 'alchemist') {
+                balls.forEach(b => {
+                    b.fireTimer = 7.0;
+                    b.giantTimer = 7.0;
+                });
+                if (balls.length > 0 && balls.length < 4) {
+                    const ref = balls[0];
+                    const dir = side === 'left' ? 1 : -1;
+                    const clone = createPhilosopherBall(dir, ref.x, ref.y, -ref.vy, 'phantom');
+                    clone.fireTimer = 6.0;
+                    clone.lastHitter = side;
+                    balls.push(clone);
+                }
+                spawnElementOrb();
+                spawnElementOrb();
+            } else if (charId === 'astrologer') {
+                baguaMirrors.push(
+                    { angle: 0.5, orbitR: logicalHeight * 0.25, radius: 19, life: 11.0 },
+                    { angle: 3.64, orbitR: logicalHeight * 0.25, radius: 19, life: 11.0 }
+                );
+                portals = [
+                    { x: logicalWidth * 0.34, y: logicalHeight * 0.25, radius: 25, life: 11.0, spin: 0, color: '#0f766e' },
+                    { x: logicalWidth * 0.66, y: logicalHeight * 0.75, radius: 25, life: 11.0, spin: Math.PI, color: '#b91c1c' }
+                ];
+                enemy.timeSlowTimer = 6.0;
+            } else if (charId === 'thunder') {
+                lightningFlash = 0.85;
+                lightningBolt = { x: enemy.x, y: enemy.y + enemy.height / 2, life: 0.35 };
+                enemy.paralyzeTimer = 6.5;
+                updatePaddleDimension(enemy);
+                balls.forEach(b => {
+                    b.thunderTimer = 6.0;
+                    const dir = side === 'left' ? 1 : -1;
+                    const spd = Math.min(Math.max(1120, logicalWidth * 1.48), Math.hypot(b.vx, b.vy) * 1.38);
+                    b.vx = dir * spd;
+                    b.lastHitter = side;
+                });
+            }
+        }
+
+        function applyCharacterHitInteraction(side, ball, isPerfectParry) {
+            const paddle = side === 'left' ? leftPaddle : rightPaddle;
+            const enemy = side === 'left' ? rightPaddle : leftPaddle;
+            const charId = side === 'left' ? leftCharId : rightCharId;
+
+            paddle.ultCharge = Math.min(100, paddle.ultCharge + (isPerfectParry ? 55 : 25));
+            if (paddle.ultCharge >= 100 && isPerfectParry) {
+                triggerCharacterUltimate(side);
+            }
+
+            if (charId === 'sword') {
+                ball.curveSpin = (ball.y - (paddle.y + paddle.height / 2)) * 4.8;
+                if (isPerfectParry) summonSpiritSwords(side, 1, 10.0);
+            } else if (charId === 'alchemist') {
+                if (isPerfectParry || Math.random() < 0.38) {
+                    ball.fireTimer = Math.max(ball.fireTimer, 3.2);
+                    ball.vx *= 1.08;
+                }
+                if (Math.random() < 0.25) spawnElementOrb();
+            } else if (charId === 'astrologer') {
+                ball.astroWarpReady = true;
+            } else if (charId === 'thunder') {
+                ball.thunderTimer = Math.max(ball.thunderTimer, 2.5);
+                ball.vx *= 1.07;
+                if (isPerfectParry) {
+                    enemy.paralyzeTimer = 3.0;
+                    updatePaddleDimension(enemy);
+                }
+            }
+        }
+
+        function createPhilosopherBall(directionX = 1, originX = null, originY = null, customVy = null, elementTint = 'gold') {
+            const baseSpeed = Math.max(410, logicalWidth * 0.48);
+            const angle = (Math.random() * 0.65 - 0.325);
+            const vx = Math.cos(angle) * baseSpeed * directionX;
+            const vy = customVy !== null ? customVy : Math.sin(angle) * baseSpeed;
+            const baseR = Math.max(9, Math.min(13, logicalWidth * 0.012));
+
+            return {
+                x: originX !== null ? originX : logicalWidth / 2,
+                y: originY !== null ? originY : logicalHeight / 2,
+                vx,
+                vy,
+                baseRadius: baseR,
+                radius: baseR,
+                trail: [],
+                fireTimer: 0,
+                thunderTimer: 0,
+                giantTimer: 0,
+                parryPowerTimer: 0,
+                portalCooldown: 0,
+                curveSpin: 0,
+                astroWarpReady: false,
+                tint: elementTint,
+                lastHitter: directionX > 0 ? 'left' : 'right'
+            };
+        }
+
+        function spawnElementOrb(forcedType = null) {
+            if (elementOrbs.length >= 4) return;
+            const types = [
+                { type: 'sword', glyph: '劍', color: '#b91c1c', ring: '#fca5a5' },
+                { type: 'fire', glyph: '火', color: '#d9381e', ring: '#ffb74d' },
+                { type: 'water', glyph: '水', color: '#1e5f8a', ring: '#64b5f6' },
+                { type: 'wind', glyph: '風', color: '#2d7a53', ring: '#81c784' },
+                { type: 'thunder', glyph: '雷', color: '#6d28d9', ring: '#d8b4fe' },
+                { type: 'metal', glyph: '金', color: '#b8872b', ring: '#ffe082' },
+                { type: 'void', glyph: '吸', color: '#312e81', ring: '#a5b4fc' },
+                { type: 'meteor', glyph: '隕', color: '#ea580c', ring: '#fdba74' },
+                { type: 'portal', glyph: '門', color: '#0f766e', ring: '#5eead4' },
+                { type: 'giant', glyph: '巨', color: '#ca8a04', ring: '#fef08a' },
+                { type: 'slow', glyph: '緩', color: '#0369a1', ring: '#7dd3fc' },
+                { type: 'mine', glyph: '爆', color: '#991b1b', ring: '#fca5a5' }
+            ];
+            const chosen = forcedType
+                ? (types.find(t => t.type === forcedType) || types[0])
+                : types[Math.floor(Math.random() * types.length)];
+
+            const marginX = logicalWidth * 0.22;
+            const marginY = logicalHeight * 0.16;
+
+            elementOrbs.push({
+                ...chosen,
+                x: marginX + Math.random() * (logicalWidth - marginX * 2),
+                y: marginY + Math.random() * (logicalHeight - marginY * 2),
+                radius: Math.max(15, Math.min(20, logicalWidth * 0.019)),
+                pulse: Math.random() * Math.PI * 2,
+                life: 14.0
+            });
+        }
+
+        function spawnParticles(x, y, color, count = 16) {
+            for (let i = 0; i < count; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const spd = 70 + Math.random() * 250;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(a) * spd,
+                    vy: Math.sin(a) * spd,
+                    size: 2 + Math.random() * 4,
+                    color,
+                    alpha: 1,
+                    decay: 1.3 + Math.random() * 1.4
+                });
+            }
+        }
+
+        function spawnShockwave(x, y, color, maxR = 90) {
+            shockwaves.push({
+                x,
+                y,
+                r: 8,
+                maxR,
+                color,
+                alpha: 0.95
+            });
+        }
+
+        function spawnFloatingRune(x, y, text, color) {
+            floatingRunes.push({
+                x,
+                y,
+                text,
+                color,
+                life: 1.25
+            });
+        }
+
+        function addChaosEnergy(amount) {
+            if (chaosStormTimer > 0) return;
+            chaosEnergy = Math.min(100, chaosEnergy + amount);
+            if (chaosEnergy >= 100) {
+                triggerTaijiChaosStorm();
+            }
+            updateChaosUI();
+        }
+
+        function triggerTaijiChaosStorm() {
+            const t = I18N[currentLang];
+            chaosStormTimer = 9.5;
+            chaosEnergy = 100;
+            playAlchemicalTone('taiji');
+            triggerScreenShake();
+            announceTransmutation(t.announce.taiji);
+            spawnShockwave(logicalWidth / 2, logicalHeight / 2, '#f5d061', logicalWidth * 0.45);
+            spawnParticles(logicalWidth / 2, logicalHeight / 2, '#f5d061', 50);
+
+            spawnElementOrb('sword');
+            spawnElementOrb('fire');
+            spawnElementOrb('water');
+
+            baguaMirrors = [
+                { angle: 0, orbitR: logicalHeight * 0.24, radius: 18, life: 9.5 },
+                { angle: Math.PI, orbitR: logicalHeight * 0.24, radius: 18, life: 9.5 }
+            ];
+
+            if (balls.length > 0 && balls.length < 4) {
+                const ref = balls[0];
+                const cloneA = createPhilosopherBall(ref.vx >= 0 ? 1 : -1, ref.x, ref.y, -ref.vy, 'phantom');
+                cloneA.fireTimer = 5.0;
+                balls.push(cloneA);
+            }
+            updateChaosUI();
+        }
+
+        function applyElementMutation(orb, ball) {
+            const t = I18N[currentLang];
+            playAlchemicalTone('element');
+            triggerScreenShake();
+            spawnParticles(orb.x, orb.y, orb.ring, 28);
+            spawnShockwave(orb.x, orb.y, orb.ring, 115);
+            spawnFloatingRune(orb.x, orb.y - 12, orb.glyph, orb.color);
+            addChaosEnergy(18);
+
+            const hitter = ball.lastHitter || 'left';
+            const enemyPaddle = hitter === 'left' ? rightPaddle : leftPaddle;
+            const friendlyPaddle = hitter === 'left' ? leftPaddle : rightPaddle;
+
+            if (orb.type === 'sword') {
+                announceTransmutation(t.announce.sword);
+                summonSpiritSwords(hitter, 2, 13.0);
+            } else if (orb.type === 'fire') {
+                announceTransmutation(t.announce.fire);
+                ball.fireTimer = 4.8;
+                const dirX = ball.vx >= 0 ? 1 : -1;
+                const currentSpd = Math.hypot(ball.vx, ball.vy);
+                const boostedSpd = Math.min(Math.max(1060, logicalWidth * 1.42), currentSpd * 1.38);
+                ball.vx = dirX * boostedSpd;
+            } else if (orb.type === 'water') {
+                announceTransmutation(t.announce.water);
+                if (balls.length < 4) {
+                    const dirX = ball.vx >= 0 ? 1 : -1;
+                    const c1 = createPhilosopherBall(dirX, ball.x, ball.y, -Math.abs(ball.vy) - 135, 'phantom');
+                    const c2 = createPhilosopherBall(dirX, ball.x, ball.y, Math.abs(ball.vy) + 135, 'phantom');
+                    c1.lastHitter = hitter;
+                    c2.lastHitter = hitter;
+                    balls.push(c1, c2);
+                }
+            } else if (orb.type === 'wind') {
+                announceTransmutation(t.announce.wind);
+                ball.vx = -ball.vx * 1.12;
+                ball.vy = (Math.random() - 0.5) * Math.abs(ball.vx) * 1.25;
+                ball.lastHitter = hitter === 'left' ? 'right' : 'left';
+            } else if (orb.type === 'thunder') {
+                announceTransmutation(t.announce.thunder);
+                lightningFlash = 0.75;
+                lightningBolt = { x: enemyPaddle.x + enemyPaddle.width / 2, y: enemyPaddle.y + enemyPaddle.height / 2, life: 0.28 };
+                enemyPaddle.paralyzeTimer = 3.6;
+                updatePaddleDimension(enemyPaddle);
+            } else if (orb.type === 'metal') {
+                announceTransmutation(t.announce.metal);
+                friendlyPaddle.shieldTimer = 6.5;
+                updatePaddleDimension(friendlyPaddle);
+            } else if (orb.type === 'void') {
+                announceTransmutation(t.announce.void);
+                baguaMirrors.push({
+                    angle: Math.random() * Math.PI * 2,
+                    orbitR: logicalHeight * 0.22,
+                    radius: 20,
+                    life: 8.5,
+                    isBlackHole: true
+                });
+            } else if (orb.type === 'meteor') {
+                announceTransmutation(t.announce.meteor);
+                for (let i = 0; i < 4; i++) {
+                    meteors.push({
+                        x: logicalWidth * (0.22 + Math.random() * 0.56),
+                        y: -30 - i * 95,
+                        vx: (Math.random() - 0.5) * 140,
+                        vy: 330 + Math.random() * 140,
+                        radius: 14
+                    });
+                }
+            } else if (orb.type === 'portal') {
+                announceTransmutation(t.announce.portal);
+                portals = [
+                    { x: logicalWidth * 0.34, y: logicalHeight * 0.26, radius: 24, life: 9.0, spin: 0, color: '#0f766e' },
+                    { x: logicalWidth * 0.66, y: logicalHeight * 0.74, radius: 24, life: 9.0, spin: Math.PI, color: '#b91c1c' }
+                ];
+            } else if (orb.type === 'giant') {
+                announceTransmutation(t.announce.giant);
+                ball.giantTimer = 6.0;
+            } else if (orb.type === 'slow') {
+                announceTransmutation(t.announce.slow);
+                enemyPaddle.timeSlowTimer = 4.5;
+            } else if (orb.type === 'mine') {
+                announceTransmutation(t.announce.mine);
+                const targetX = hitter === 'left' ? logicalWidth * 0.72 : logicalWidth * 0.28;
+                for (let i = 0; i < 2; i++) {
+                    runeMines.push({
+                        x: targetX + (Math.random() - 0.5) * 70,
+                        y: logicalHeight * (0.25 + i * 0.5),
+                        radius: 17,
+                        life: 9.0,
+                        pulse: i
+                    });
+                }
+            }
+        }
+
+        function resetRound(serveDirection = 1) {
+            leftPaddle.shieldTimer = 0;
+            leftPaddle.paralyzeTimer = 0;
+            leftPaddle.timeSlowTimer = 0;
+            leftPaddle.parryWindow = 0;
+            leftPaddle.parryCooldown = 0;
+            leftPaddle.dashOffset = 0;
+
+            rightPaddle.shieldTimer = 0;
+            rightPaddle.paralyzeTimer = 0;
+            rightPaddle.timeSlowTimer = 0;
+            rightPaddle.parryWindow = 0;
+            rightPaddle.parryCooldown = 0;
+            rightPaddle.dashOffset = 0;
+
+            updatePaddleDimension(leftPaddle);
+            updatePaddleDimension(rightPaddle);
+
+            leftPaddle.y = (logicalHeight - leftPaddle.height) / 2;
+            rightPaddle.y = (logicalHeight - rightPaddle.height) / 2;
+            leftPaddle.x = leftPaddle.baseX;
+            rightPaddle.x = rightPaddle.baseX;
+
+            rallyCombo = 0;
+            updateComboUI(false);
+
+            balls = [createPhilosopherBall(serveDirection)];
+            elementOrbs = [];
+            baguaMirrors = [];
+            spiritSwords = [];
+            swordSlashes = [];
+            meteors = [];
+            portals = [];
+            runeMines = [];
+            activeWeather = null;
+            spawnElementOrb();
+        }
+
+        function startNewMatch() {
+            initAudioContext();
+            if (musicEnabled && !musicScheduler) {
+                startTraditionalMusic();
+            }
+
+            scoreLeft = 0;
+            scoreRight = 0;
+            chaosEnergy = 0;
+            chaosStormTimer = 0;
+            leftPaddle.ultCharge = 0;
+            rightPaddle.ultCharge = 0;
+            cutsceneData = null;
+            weatherTimer = 14.0;
+            updateScoreDisplay();
+            updateChaosUI();
+
+            gameState = 'playing';
+            document.getElementById('overlayScreen').classList.add('hidden');
+            document.getElementById('statusBanner').textContent = I18N[currentLang].statusPlaying;
+            updateMainPlayButton();
+
+            resetRound(Math.random() < 0.5 ? 1 : -1);
+            playAlchemicalTone('element');
+        }
+
+        function handlePointScored(scorerSide) {
+            const t = I18N[currentLang];
+            playAlchemicalTone('score');
+            triggerScreenShake();
+            addChaosEnergy(22);
+
+            if (scorerSide === 'left') {
+                scoreLeft++;
+                leftPaddle.ultCharge = Math.min(100, leftPaddle.ultCharge + 35);
+            } else {
+                scoreRight++;
+                rightPaddle.ultCharge = Math.min(100, rightPaddle.ultCharge + 35);
+            }
+            updateScoreDisplay();
+
+            if (scoreLeft >= WINNING_SCORE || scoreRight >= WINNING_SCORE) {
+                gameState = 'gameover';
+                playAlchemicalTone('win');
+                const overlay = document.getElementById('overlayScreen');
+                overlay.classList.remove('hidden');
+
+                const winTitle = scoreLeft >= WINNING_SCORE
+                    ? t.winLeft
+                    : (gameMode === 'ai' ? t.winRightAi : t.winRightPvp);
+
+                document.getElementById('overlayTitle').textContent = winTitle;
+                document.getElementById('overlayDesc').textContent = t.winDesc;
+                document.getElementById('btnStartOverlay').textContent = t.btnRestart;
+                document.getElementById('statusBanner').textContent = winTitle;
+                updateMainPlayButton();
+            } else {
+                const charId = scorerSide === 'left' ? leftCharId : rightCharId;
+                const charSpec = t.characters[charId];
+                gameState = 'cutscene';
+                cutsceneData = {
+                    scorerSide,
+                    charId,
+                    charName: charSpec.name,
+                    quote: charSpec.cutsceneQuote,
+                    subtitle: t.cutsceneSubtitle,
+                    timer: 2.35,
+                    maxTimer: 2.35,
+                    nextServeDir: scorerSide === 'left' ? -1 : 1
+                };
+                playAlchemicalTone('taiji');
+            }
+        }
+
+        // 6. 鍵盤與觸控多點控制
+        const keysDown = new Set();
+
+        window.addEventListener('keydown', (e) => {
+            const code = e.code;
+            const moveKeys = ['KeyW', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'Space'];
+            if (moveKeys.includes(code)) e.preventDefault();
+
+            initAudioContext();
+
+            if ((gameState === 'idle' || gameState === 'gameover') &&
+                ['Space', 'KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'].includes(code)) {
+                startNewMatch();
+                return;
+            }
+
+            if (code === 'Space' && (gameState === 'playing' || gameState === 'paused')) {
+                togglePause();
+                return;
+            }
+
+            if (code === 'KeyD' && !keysDown.has('KeyD')) {
+                triggerPaddleParry('left');
+            }
+            if (code === 'ArrowLeft' && !keysDown.has('ArrowLeft') && gameMode === 'pvp') {
+                triggerPaddleParry('right');
+            }
+
+            keysDown.add(code);
+        });
+
+        window.addEventListener('keyup', (e) => {
+            keysDown.delete(e.code);
+        });
+
+        let lastTapLeft = 0;
+        let lastTapRight = 0;
+
+        function handleCanvasPointer(clientX, clientY, isStart = false) {
+            if (gameState !== 'playing') return;
+            const rect = canvas.getBoundingClientRect();
+            const relX = ((clientX - rect.left) / rect.width) * logicalWidth;
+            const relY = ((clientY - rect.top) / rect.height) * logicalHeight;
+            const now = performance.now();
+
+            if (gameMode === 'ai' || relX < logicalWidth * 0.5) {
+                if (isStart && now - lastTapLeft < 280) {
+                    triggerPaddleParry('left');
+                }
+                if (isStart) lastTapLeft = now;
+                leftPaddle.y = Math.min(Math.max(0, relY - leftPaddle.height / 2), logicalHeight - leftPaddle.height);
+            } else {
+                if (isStart && now - lastTapRight < 280) {
+                    triggerPaddleParry('right');
+                }
+                if (isStart) lastTapRight = now;
+                rightPaddle.y = Math.min(Math.max(0, relY - rightPaddle.height / 2), logicalHeight - rightPaddle.height);
+            }
+        }
+
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            initAudioContext();
+            if (gameState === 'idle' || gameState === 'gameover') {
+                startNewMatch();
+                return;
+            }
+            for (let i = 0; i < e.changedTouches.length; i++) {
+                handleCanvasPointer(e.changedTouches[i].clientX, e.changedTouches[i].clientY, true);
+            }
+        }, { passive: false });
+
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            for (let i = 0; i < e.touches.length; i++) {
+                handleCanvasPointer(e.touches[i].clientX, e.touches[i].clientY, false);
+            }
+        }, { passive: false });
+
+        let mouseDragging = false;
+        canvas.addEventListener('mousedown', (e) => {
+            initAudioContext();
+            if (gameState === 'idle' || gameState === 'gameover') {
+                startNewMatch();
+                return;
+            }
+            mouseDragging = true;
+            handleCanvasPointer(e.clientX, e.clientY, true);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!mouseDragging) return;
+            handleCanvasPointer(e.clientX, e.clientY, false);
+        });
+
+        window.addEventListener('mouseup', () => {
+            mouseDragging = false;
+        });
+
+        // 7. 物理引擎與演武過場更新
+        function updatePhysics(dt) {
+            alchemyAngle += dt * (0.45 + (chaosEnergy / 100) * 0.9 + rallyCombo * 0.04);
+
+            if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 36);
+            if (lightningFlash > 0) lightningFlash = Math.max(0, lightningFlash - dt * 3.0);
+            if (lightningBolt) {
+                lightningBolt.life -= dt;
+                if (lightningBolt.life <= 0) lightningBolt = null;
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.alpha -= p.decay * dt;
+                if (p.alpha <= 0) particles.splice(i, 1);
+            }
+
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.r += (sw.maxR - sw.r) * 8 * dt;
+                sw.alpha -= 2.2 * dt;
+                if (sw.alpha <= 0) shockwaves.splice(i, 1);
+            }
+
+            for (let i = floatingRunes.length - 1; i >= 0; i--) {
+                const fr = floatingRunes[i];
+                fr.y -= 36 * dt;
+                fr.life -= dt;
+                if (fr.life <= 0) floatingRunes.splice(i, 1);
+            }
+
+            if (gameState === 'cutscene' && cutsceneData) {
+                cutsceneData.timer -= dt;
+                if (Math.random() < 0.45) {
+                    const pColor = cutsceneData.scorerSide === 'left' ? '#f5d061' : '#63e6a4';
+                    spawnParticles(
+                        logicalWidth * (0.2 + Math.random() * 0.6),
+                        logicalHeight * (0.25 + Math.random() * 0.5),
+                        pColor,
+                        4
+                    );
+                }
+                if (cutsceneData.timer <= 0) {
+                    const nextDir = cutsceneData.nextServeDir;
+                    cutsceneData = null;
+                    gameState = 'playing';
+                    resetRound(nextDir);
+                }
+                return;
+            }
+
+            if (gameState !== 'playing') return;
+
+            if (hitStopTimer > 0) {
+                hitStopTimer -= dt;
+                return;
+            }
+
+            // 天象異變計時器
+            weatherTimer -= dt;
+            if (weatherTimer <= 0 && !activeWeather) {
+                const t = I18N[currentLang];
+                const weathers = ['bloodMoon', 'swordRain', 'thunderStorm'];
+                const chosenW = weathers[Math.floor(Math.random() * weathers.length)];
+                activeWeather = { type: chosenW, timer: 9.0, tick: 0 };
+                weatherTimer = 22.0;
+                playAlchemicalTone('taiji');
+                if (chosenW === 'bloodMoon') announceTransmutation(t.weatherBlood);
+                else if (chosenW === 'swordRain') announceTransmutation(t.weatherSwords);
+                else if (chosenW === 'thunderStorm') announceTransmutation(t.weatherThunder);
+            }
+
+            if (activeWeather) {
+                activeWeather.timer -= dt;
+                activeWeather.tick += dt;
+                if (activeWeather.type === 'swordRain' && activeWeather.tick > 1.25) {
+                    activeWeather.tick = 0;
+                    const dir = Math.random() < 0.5 ? 1 : -1;
+                    swordSlashes.push({
+                        owner: dir > 0 ? 'left' : 'right',
+                        x: logicalWidth / 2,
+                        y: logicalHeight * (0.15 + Math.random() * 0.7),
+                        vx: dir * 640,
+                        radius: 26,
+                        life: 1.0,
+                        color: '#b91c1c',
+                        glow: '#f5d061'
+                    });
+                } else if (activeWeather.type === 'thunderStorm' && activeWeather.tick > 1.8) {
+                    activeWeather.tick = 0;
+                    const rx = logicalWidth * (0.25 + Math.random() * 0.5);
+                    const ry = logicalHeight * (0.2 + Math.random() * 0.6);
+                    lightningFlash = 0.5;
+                    lightningBolt = { x: rx, y: ry, life: 0.22 };
+                    spawnShockwave(rx, ry, '#d8b4fe', 90);
+                    balls.forEach(b => {
+                        if (Math.hypot(b.x - rx, b.y - ry) < 110) {
+                            b.thunderTimer = 3.0;
+                            b.vy = (Math.random() - 0.5) * 650;
+                        }
+                    });
+                }
+                if (activeWeather.timer <= 0) activeWeather = null;
+            }
+
+            if (chaosStormTimer > 0) {
+                chaosStormTimer -= dt;
+                if (Math.random() < 0.04) spawnElementOrb();
+                if (chaosStormTimer <= 0) {
+                    chaosStormTimer = 0;
+                    chaosEnergy = 0;
+                }
+                updateChaosUI();
+            }
+
+            [leftPaddle, rightPaddle].forEach((p, idx) => {
+                if (p.shieldTimer > 0) {
+                    p.shieldTimer -= dt;
+                    if (p.shieldTimer <= 0) updatePaddleDimension(p);
+                }
+                if (p.paralyzeTimer > 0) {
+                    p.paralyzeTimer -= dt;
+                    if (p.paralyzeTimer <= 0) updatePaddleDimension(p);
+                }
+                if (p.timeSlowTimer > 0) p.timeSlowTimer -= dt;
+                if (p.parryWindow > 0) p.parryWindow -= dt;
+                if (p.parryCooldown > 0) p.parryCooldown -= dt;
+                if (p.dashOffset > 0) p.dashOffset = Math.max(0, p.dashOffset - 95 * dt);
+
+                if (idx === 0) p.x = p.baseX + p.dashOffset;
+                else p.x = p.baseX - p.dashOffset;
+            });
+
+            // 護體仙劍更新與自動迎擊
+            for (let i = spiritSwords.length - 1; i >= 0; i--) {
+                const sw = spiritSwords[i];
+                sw.life -= dt;
+                sw.angle += dt * 4.4;
+                if (sw.hitCooldown > 0) sw.hitCooldown -= dt;
+
+                const ownerP = sw.owner === 'left' ? leftPaddle : rightPaddle;
+                const sx = ownerP.x + ownerP.width / 2 + Math.cos(sw.angle) * sw.orbitR;
+                const sy = ownerP.y + ownerP.height / 2 + Math.sin(sw.angle) * sw.orbitR;
+
+                if (sw.hitCooldown <= 0) {
+                    balls.forEach(b => {
+                        if (Math.hypot(b.x - sx, b.y - sy) <= b.radius + 18) {
+                            const dir = sw.owner === 'left' ? 1 : -1;
+                            b.vx = dir * Math.max(Math.abs(b.vx) * 1.12, 560);
+                            b.lastHitter = sw.owner;
+                            sw.hitCooldown = 0.45;
+                            playAlchemicalTone('paddle', rallyCombo + 2);
+                            spawnShockwave(sx, sy, '#f5d061', 55);
+                            spawnFloatingRune(sx, sy - 12, '御劍！', '#b91c1c');
+                        }
+                    });
+                }
+
+                if (sw.life <= 0) spiritSwords.splice(i, 1);
+            }
+
+            // 劍氣波更新與碰撞
+            for (let i = swordSlashes.length - 1; i >= 0; i--) {
+                const sl = swordSlashes[i];
+                sl.x += sl.vx * dt;
+                sl.life -= dt;
+
+                balls.forEach(b => {
+                    if (Math.hypot(b.x - sl.x, b.y - sl.y) <= b.radius + sl.radius) {
+                        const dir = sl.owner === 'left' ? 1 : -1;
+                        if ((dir > 0 && b.vx < 0) || (dir < 0 && b.vx > 0)) {
+                            b.vx = dir * Math.min(1150, Math.hypot(b.vx, b.vy) * 1.18);
+                            b.lastHitter = sl.owner;
+                            b.parryPowerTimer = 1.6;
+                            playAlchemicalTone('perfectParry');
+                            spawnShockwave(sl.x, sl.y, sl.glow, 85);
+                        }
+                    }
+                });
+
+                for (let j = elementOrbs.length - 1; j >= 0; j--) {
+                    const orb = elementOrbs[j];
+                    if (Math.hypot(orb.x - sl.x, orb.y - sl.y) <= orb.radius + sl.radius) {
+                        const refBall = balls[0] || { lastHitter: sl.owner, x: orb.x, y: orb.y, vx: sl.vx, vy: 100 };
+                        refBall.lastHitter = sl.owner;
+                        applyElementMutation(orb, refBall);
+                        elementOrbs.splice(j, 1);
+                    }
+                }
+
+                if (sl.life <= 0 || sl.x < -50 || sl.x > logicalWidth + 50) {
+                    swordSlashes.splice(i, 1);
+                }
+            }
+
+            // 星隕火雨更新
+            for (let i = meteors.length - 1; i >= 0; i--) {
+                const m = meteors[i];
+                m.x += m.vx * dt;
+                m.y += m.vy * dt;
+                if (Math.random() < 0.4) spawnParticles(m.x, m.y, '#fb923c', 1);
+
+                balls.forEach(b => {
+                    if (Math.hypot(b.x - m.x, b.y - m.y) <= b.radius + m.radius) {
+                        b.fireTimer = 3.5;
+                        b.vy = -b.vy;
+                        spawnShockwave(m.x, m.y, '#ea580c', 70);
+                    }
+                });
+
+                if (m.y > logicalHeight + 40) meteors.splice(i, 1);
+            }
+
+            // 陰陽蟲洞傳送門與連環爆符地雷計時
+            for (let i = portals.length - 1; i >= 0; i--) {
+                portals[i].life -= dt;
+                portals[i].spin += dt * 4.5;
+                if (portals[i].life <= 0) portals.splice(i, 1);
+            }
+
+            for (let i = runeMines.length - 1; i >= 0; i--) {
+                runeMines[i].life -= dt;
+                runeMines[i].pulse += dt * 6;
+                if (runeMines[i].life <= 0) runeMines.splice(i, 1);
+            }
+
+            // 護符移動控制
+            const basePaddleSpeed = Math.max(480, logicalHeight * 1.12);
+            const leftSpeed = basePaddleSpeed * (leftPaddle.paralyzeTimer > 0 ? 0.5 : 1) * (leftPaddle.timeSlowTimer > 0 ? 0.48 : 1);
+            const rightSpeed = basePaddleSpeed * (rightPaddle.paralyzeTimer > 0 ? 0.5 : 1) * (rightPaddle.timeSlowTimer > 0 ? 0.48 : 1);
+
+            if (keysDown.has('KeyW')) leftPaddle.y -= leftSpeed * dt;
+            if (keysDown.has('KeyS')) leftPaddle.y += leftSpeed * dt;
+            leftPaddle.y = Math.min(Math.max(0, leftPaddle.y), logicalHeight - leftPaddle.height);
+
+            if (gameMode === 'pvp') {
+                if (keysDown.has('ArrowUp')) rightPaddle.y -= rightSpeed * dt;
+                if (keysDown.has('ArrowDown')) rightPaddle.y += rightSpeed * dt;
+            } else {
+                rightPaddle.aiReactionTimer -= dt;
+                if (rightPaddle.aiReactionTimer <= 0) {
+                    const reactionIntervals = [0.13, 0.06, 0.015];
+                    rightPaddle.aiReactionTimer = reactionIntervals[difficulty - 1];
+
+                    let targetBall = balls[0];
+                    let bestScore = -Infinity;
+                    balls.forEach(b => {
+                        const score = b.vx > 0 ? b.x + 400 : b.x * 0.4;
+                        if (score > bestScore) {
+                            bestScore = score;
+                            targetBall = b;
+                        }
+                    });
+
+                    if (targetBall) {
+                        const errorRanges = [44, 18, 4];
+                        const err = (Math.random() - 0.5) * errorRanges[difficulty - 1];
+                        rightPaddle.aiTargetY = targetBall.y + err;
+
+                        if (difficulty >= 2 && targetBall.vx > 0 &&
+                            targetBall.x > rightPaddle.x - 45 && targetBall.x < rightPaddle.x) {
+                            triggerPaddleParry('right');
+                        }
+                    } else {
+                        rightPaddle.aiTargetY = logicalHeight / 2;
+                    }
+                }
+
+                const aiSpeedMult = [0.68, 0.92, 1.24][difficulty - 1];
+                const centerY = rightPaddle.y + rightPaddle.height / 2;
+                const diffY = rightPaddle.aiTargetY - centerY;
+                if (Math.abs(diffY) > 6) {
+                    const moveStep = Math.sign(diffY) * rightSpeed * aiSpeedMult * dt;
+                    rightPaddle.y += Math.abs(moveStep) > Math.abs(diffY) ? diffY : moveStep;
+                }
+            }
+            rightPaddle.y = Math.min(Math.max(0, rightPaddle.y), logicalHeight - rightPaddle.height);
+
+            // 符印生成與脈動
+            if (elementOrbs.length < 2 && Math.random() < dt * 0.42) {
+                spawnElementOrb();
+            }
+            for (let i = elementOrbs.length - 1; i >= 0; i--) {
+                const orb = elementOrbs[i];
+                orb.pulse += dt * 4.5;
+                orb.life -= dt;
+                if (orb.life <= 0) elementOrbs.splice(i, 1);
+            }
+
+            // 浮動八卦銅鏡／吸星黑洞陣更新
+            const cx = logicalWidth / 2;
+            const cy = logicalHeight / 2;
+            for (let i = baguaMirrors.length - 1; i >= 0; i--) {
+                const m = baguaMirrors[i];
+                m.life -= dt;
+                m.angle += dt * (m.isBlackHole ? 2.4 : 1.35);
+                if (m.life <= 0) baguaMirrors.splice(i, 1);
+            }
+
+            // 賢者之球多步進防穿透物理更新
+            for (let bIdx = balls.length - 1; bIdx >= 0; bIdx--) {
+                const ball = balls[bIdx];
+                if (ball.fireTimer > 0) ball.fireTimer -= dt;
+                if (ball.thunderTimer > 0) ball.thunderTimer -= dt;
+                if (ball.giantTimer > 0) ball.giantTimer -= dt;
+                if (ball.parryPowerTimer > 0) ball.parryPowerTimer -= dt;
+                if (ball.portalCooldown > 0) ball.portalCooldown -= dt;
+
+                ball.radius = ball.giantTimer > 0 ? ball.baseRadius * 2.35 : ball.baseRadius;
+
+                const weatherSpeedMult = (activeWeather && activeWeather.type === 'bloodMoon') ? 1.24 : 1.0;
+                const steps = 4;
+                const subDt = (dt * weatherSpeedMult) / steps;
+                let ballScored = false;
+
+                for (let s = 0; s < steps; s++) {
+                    ball.x += ball.vx * subDt;
+                    ball.y += ball.vy * subDt;
+
+                    if (ball.curveSpin && Math.abs(ball.curveSpin) > 1) {
+                        ball.vy += ball.curveSpin * subDt;
+                        ball.curveSpin *= (1 - subDt * 0.6);
+                    }
+
+                    if (ball.astroWarpReady && Math.abs(ball.x - cx) < 18) {
+                        ball.astroWarpReady = false;
+                        ball.y = logicalHeight - ball.y;
+                        ball.vy = -ball.vy;
+                        playAlchemicalTone('element');
+                        spawnShockwave(ball.x, ball.y, '#63e6a4', 80);
+                        spawnFloatingRune(ball.x, ball.y - 12, '星移！', '#0f766e');
+                    }
+
+                    if (ball.y - ball.radius <= 0) {
+                        ball.y = ball.radius;
+                        ball.vy = Math.abs(ball.vy);
+                        playAlchemicalTone('wall');
+                        spawnParticles(ball.x, ball.y, '#b8872b', 6);
+                    } else if (ball.y + ball.radius >= logicalHeight) {
+                        ball.y = logicalHeight - ball.radius;
+                        ball.vy = -Math.abs(ball.vy);
+                        playAlchemicalTone('wall');
+                        spawnParticles(ball.x, ball.y, '#b8872b', 6);
+                    }
+
+                    // 左護符碰撞
+                    if (ball.vx < 0 &&
+                        ball.x - ball.radius <= leftPaddle.x + leftPaddle.width &&
+                        ball.x + ball.radius >= leftPaddle.x - 8 &&
+                        ball.y + ball.radius >= leftPaddle.y &&
+                        ball.y - ball.radius <= leftPaddle.y + leftPaddle.height) {
+
+                        const isPerfectParry = leftPaddle.parryWindow > 0;
+                        const hitOffset = (ball.y - (leftPaddle.y + leftPaddle.height / 2)) / (leftPaddle.height / 2);
+                        const clampedOffset = Math.max(-0.92, Math.min(0.92, hitOffset));
+                        const bounceAngle = clampedOffset * (Math.PI / 3.1);
+
+                        const maxCap = Math.max(1150, logicalWidth * 1.48);
+                        const mult = isPerfectParry ? 1.28 : 1.055;
+                        const currentSpeed = Math.min(maxCap, Math.hypot(ball.vx, ball.vy) * mult);
+
+                        ball.x = leftPaddle.x + leftPaddle.width + ball.radius;
+                        ball.vx = Math.cos(bounceAngle) * currentSpeed;
+                        ball.vy = Math.sin(bounceAngle) * currentSpeed;
+                        ball.lastHitter = 'left';
+
+                        rallyCombo++;
+                        updateComboUI(true);
+                        applyCharacterHitInteraction('left', ball, isPerfectParry);
+
+                        if (rallyCombo === 3 || rallyCombo === 7 || rallyCombo === 12) {
+                            summonSpiritSwords('left', 1, 11.0);
+                        }
+
+                        if (isPerfectParry) {
+                            leftPaddle.parryWindow = 0;
+                            leftPaddle.parryCooldown = 0;
+                            ball.parryPowerTimer = 2.2;
+                            hitStopTimer = 0.055;
+                            playAlchemicalTone('perfectParry');
+                            triggerScreenShake();
+                            announceTransmutation(I18N[currentLang].parryShout);
+                            spawnShockwave(ball.x, ball.y, '#f5d061', 135);
+                            spawnParticles(ball.x, ball.y, '#ffe169', 34);
+                            addChaosEnergy(18);
+                        } else {
+                            playAlchemicalTone('paddle', rallyCombo);
+                            spawnParticles(ball.x, ball.y, '#e63e2e', 14);
+                            addChaosEnergy(8 + Math.min(10, rallyCombo));
+                        }
+                    }
+
+                    // 右護符碰撞
+                    if (ball.vx > 0 &&
+                        ball.x + ball.radius >= rightPaddle.x &&
+                        ball.x - ball.radius <= rightPaddle.x + rightPaddle.width + 8 &&
+                        ball.y + ball.radius >= rightPaddle.y &&
+                        ball.y - ball.radius <= rightPaddle.y + rightPaddle.height) {
+
+                        const isPerfectParry = rightPaddle.parryWindow > 0;
+                        const hitOffset = (ball.y - (rightPaddle.y + rightPaddle.height / 2)) / (rightPaddle.height / 2);
+                        const clampedOffset = Math.max(-0.92, Math.min(0.92, hitOffset));
+                        const bounceAngle = clampedOffset * (Math.PI / 3.1);
+
+                        const maxCap = Math.max(1150, logicalWidth * 1.48);
+                        const mult = isPerfectParry ? 1.28 : 1.055;
+                        const currentSpeed = Math.min(maxCap, Math.hypot(ball.vx, ball.vy) * mult);
+
+                        ball.x = rightPaddle.x - ball.radius;
+                        ball.vx = -Math.cos(bounceAngle) * currentSpeed;
+                        ball.vy = Math.sin(bounceAngle) * currentSpeed;
+                        ball.lastHitter = 'right';
+
+                        rallyCombo++;
+                        updateComboUI(true);
+                        applyCharacterHitInteraction('right', ball, isPerfectParry);
+
+                        if (rallyCombo === 3 || rallyCombo === 7 || rallyCombo === 12) {
+                            summonSpiritSwords('right', 1, 11.0);
+                        }
+
+                        if (isPerfectParry) {
+                            rightPaddle.parryWindow = 0;
+                            rightPaddle.parryCooldown = 0;
+                            ball.parryPowerTimer = 2.2;
+                            hitStopTimer = 0.055;
+                            playAlchemicalTone('perfectParry');
+                            triggerScreenShake();
+                            announceTransmutation(I18N[currentLang].parryShout);
+                            spawnShockwave(ball.x, ball.y, '#63e6a4', 135);
+                            spawnParticles(ball.x, ball.y, '#a7f3d0', 34);
+                            addChaosEnergy(18);
+                        } else {
+                            playAlchemicalTone('paddle', rallyCombo);
+                            spawnParticles(ball.x, ball.y, '#3ea88f', 14);
+                            addChaosEnergy(8 + Math.min(10, rallyCombo));
+                        }
+                    }
+
+                    // 八卦銅鏡／吸星黑洞陣互動
+                    for (let mIdx = 0; mIdx < baguaMirrors.length; mIdx++) {
+                        const m = baguaMirrors[mIdx];
+                        const mx = cx + Math.cos(m.angle) * m.orbitR;
+                        const my = cy + Math.sin(m.angle) * m.orbitR;
+                        const dx = ball.x - mx;
+                        const dy = ball.y - my;
+                        const dist = Math.hypot(dx, dy);
+
+                        if (m.isBlackHole && dist < 175 && dist > 15) {
+                            ball.vx -= (dx / dist) * 620 * subDt;
+                            ball.vy -= (dy / dist) * 620 * subDt;
+                        }
+
+                        if (dist > 0 && dist <= ball.radius + m.radius) {
+                            const nx = dx / dist;
+                            const ny = dy / dist;
+                            const dot = ball.vx * nx + ball.vy * ny;
+                            ball.vx = (ball.vx - 2 * dot * nx) * 1.06;
+                            ball.vy = (ball.vy - 2 * dot * ny) * 1.06;
+                            ball.x = mx + nx * (ball.radius + m.radius + 2);
+                            ball.y = my + ny * (ball.radius + m.radius + 2);
+                            playAlchemicalTone('wall');
+                            spawnShockwave(mx, my, m.isBlackHole ? '#818cf8' : '#f5d061', 55);
+                        }
+                    }
+
+                    // 陰陽蟲洞傳送門碰撞
+                    if (portals.length === 2 && ball.portalCooldown <= 0) {
+                        for (let pIdx = 0; pIdx < 2; pIdx++) {
+                            const pIn = portals[pIdx];
+                            const pOut = portals[1 - pIdx];
+                            if (Math.hypot(ball.x - pIn.x, ball.y - pIn.y) <= ball.radius + pIn.radius) {
+                                ball.x = pOut.x;
+                                ball.y = pOut.y;
+                                ball.portalCooldown = 0.65;
+                                playAlchemicalTone('element');
+                                spawnShockwave(pIn.x, pIn.y, pIn.color, 70);
+                                spawnShockwave(pOut.x, pOut.y, pOut.color, 70);
+                                break;
+                            }
+                        }
+                    }
+
+                    // 連環爆符地雷碰撞
+                    for (let rIdx = runeMines.length - 1; rIdx >= 0; rIdx--) {
+                        const mine = runeMines[rIdx];
+                        if (Math.hypot(ball.x - mine.x, ball.y - mine.y) <= ball.radius + mine.radius) {
+                            ball.vx *= 1.25;
+                            ball.vy = (Math.random() - 0.5) * 900;
+                            ball.fireTimer = 3.0;
+                            playAlchemicalTone('perfectParry');
+                            triggerScreenShake();
+                            spawnShockwave(mine.x, mine.y, '#ef4444', 125);
+                            spawnParticles(mine.x, mine.y, '#f87171', 30);
+                            runeMines.splice(rIdx, 1);
+                            break;
+                        }
+                    }
+
+                    // 場上神通符印碰撞
+                    for (let oIdx = elementOrbs.length - 1; oIdx >= 0; oIdx--) {
+                        const orb = elementOrbs[oIdx];
+                        if (Math.hypot(ball.x - orb.x, ball.y - orb.y) <= ball.radius + orb.radius) {
+                            applyElementMutation(orb, ball);
+                            elementOrbs.splice(oIdx, 1);
+                            break;
+                        }
+                    }
+
+                    if (ball.x + ball.radius < 0) {
+                        balls.splice(bIdx, 1);
+                        if (balls.length === 0) handlePointScored('right');
+                        ballScored = true;
+                        break;
+                    } else if (ball.x - ball.radius > logicalWidth) {
+                        balls.splice(bIdx, 1);
+                        if (balls.length === 0) handlePointScored('left');
+                        ballScored = true;
+                        break;
+                    }
+                }
+
+                if (!ballScored) {
+                    ball.trail.push({ x: ball.x, y: ball.y });
+                    if (ball.trail.length > 15) ball.trail.shift();
+                }
+            }
+        }
+
+        // 8. 十七世紀天球儀、道家符籙與水墨演武過場繪製
+        function drawAlchemicalField() {
+            ctx.save();
+
+            if (screenShake > 0.2) {
+                const sx = (Math.random() - 0.5) * screenShake;
+                const sy = (Math.random() - 0.5) * screenShake;
+                ctx.translate(sx, sy);
+            }
+
+            ctx.clearRect(-20, -20, logicalWidth + 40, logicalHeight + 40);
+
+            if (activeWeather && activeWeather.type === 'bloodMoon') {
+                ctx.fillStyle = 'rgba(136, 19, 55, 0.14)';
+                ctx.fillRect(0, 0, logicalWidth, logicalHeight);
+            } else if (chaosStormTimer > 0) {
+                ctx.fillStyle = `rgba(184, 135, 43, ${0.08 + Math.sin(alchemyAngle * 4) * 0.04})`;
+                ctx.fillRect(0, 0, logicalWidth, logicalHeight);
+            }
+
+            const cx = logicalWidth / 2;
+            const cy = logicalHeight / 2;
+            const maxR = Math.min(logicalWidth, logicalHeight) * 0.39;
+
+            // 中央煉成陣與太極八卦圖騰
+            ctx.save();
+            ctx.translate(cx, cy);
+
+            ctx.strokeStyle = chaosStormTimer > 0 ? 'rgba(168, 36, 25, 0.42)' : 'rgba(82, 58, 40, 0.24)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, maxR, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(0, 0, maxR * 0.88, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.rotate(alchemyAngle);
+            ctx.strokeStyle = 'rgba(168, 36, 25, 0.24)';
+            ctx.lineWidth = 1.5;
+            for (let k = 0; k < 2; k++) {
+                ctx.rotate((Math.PI / 4) * k);
+                ctx.strokeRect(-maxR * 0.62, -maxR * 0.62, maxR * 1.24, maxR * 1.24);
+            }
+
+            const baguaGlyphs = ['乾', '兌', '離', '震', '巽', '坎', '艮', '坤'];
+            ctx.fillStyle = 'rgba(82, 58, 40, 0.42)';
+            ctx.font = '700 13px "Noto Serif TC", "Noto Serif JP", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            for (let i = 0; i < 8; i++) {
+                const a = (Math.PI * 2 / 8) * i;
+                ctx.save();
+                ctx.translate(Math.cos(a) * (maxR * 0.94), Math.sin(a) * (maxR * 0.94));
+                ctx.rotate(a + Math.PI / 2);
+                ctx.fillText(baguaGlyphs[i], 0, 0);
+                ctx.restore();
+            }
+
+            ctx.rotate(-alchemyAngle * 1.7);
+            const taijiR = maxR * 0.24;
+            ctx.globalAlpha = 0.24;
+            ctx.fillStyle = '#261911';
+            ctx.beginPath();
+            ctx.arc(0, 0, taijiR, Math.PI / 2, Math.PI * 1.5);
+            ctx.fill();
+            ctx.fillStyle = '#a82419';
+            ctx.beginPath();
+            ctx.arc(0, 0, taijiR, -Math.PI / 2, Math.PI / 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(0, -taijiR / 2, taijiR / 2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#261911';
+            ctx.beginPath();
+            ctx.arc(0, taijiR / 2, taijiR / 2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // 陰陽蟲洞傳送門繪製
+            portals.forEach(p => {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.spin);
+                ctx.strokeStyle = p.color;
+                ctx.lineWidth = 3;
+                ctx.setLineDash([7, 5]);
+                ctx.beginPath();
+                ctx.arc(0, 0, p.radius, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.fillStyle = 'rgba(255,255,255,0.75)';
+                ctx.font = '900 13px "Noto Serif TC", serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('門', 0, 0);
+                ctx.restore();
+            });
+
+            // 連環爆符地雷繪製
+            runeMines.forEach(mine => {
+                ctx.save();
+                const r = mine.radius + Math.sin(mine.pulse) * 2.5;
+                ctx.fillStyle = '#991b1b';
+                ctx.strokeStyle = '#fca5a5';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(mine.x, mine.y, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#fff';
+                ctx.font = '900 12px "Noto Serif TC", serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('爆', mine.x, mine.y);
+                ctx.restore();
+            });
+
+            // 八卦銅鏡／吸星黑洞陣繪製
+            baguaMirrors.forEach(m => {
+                const mx = cx + Math.cos(m.angle) * m.orbitR;
+                const my = cy + Math.sin(m.angle) * m.orbitR;
+                ctx.save();
+                ctx.fillStyle = m.isBlackHole ? '#1e1b4b' : '#f5d061';
+                ctx.strokeStyle = m.isBlackHole ? '#818cf8' : '#78350f';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(mx, my, m.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = m.isBlackHole ? '#e0e7ff' : '#451a03';
+                ctx.font = '900 12px "Noto Serif TC", serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(m.isBlackHole ? '吸' : '鏡', mx, my + 1);
+                ctx.restore();
+            });
+
+            // 十二神通符印
+            elementOrbs.forEach(orb => {
+                const r = orb.radius + Math.sin(orb.pulse) * 2.2;
+                ctx.save();
+                ctx.shadowColor = orb.ring;
+                ctx.shadowBlur = 12;
+                ctx.fillStyle = orb.color;
+                ctx.beginPath();
+                ctx.arc(orb.x, orb.y, r, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#fff5db';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(orb.x, orb.y, r + 3.5, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.fillStyle = '#fffaf0';
+                ctx.font = '900 13px "Noto Serif TC", "Noto Serif JP", serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(orb.glyph, orb.x, orb.y + 1);
+                ctx.restore();
+            });
+
+            // 護符繪製
+            drawTalismanPaddle(leftPaddle, '陽', true);
+            drawTalismanPaddle(rightPaddle, '陰', false);
+
+            // 護體仙劍繪製
+            spiritSwords.forEach(sw => {
+                const ownerP = sw.owner === 'left' ? leftPaddle : rightPaddle;
+                const sx = ownerP.x + ownerP.width / 2 + Math.cos(sw.angle) * sw.orbitR;
+                const sy = ownerP.y + ownerP.height / 2 + Math.sin(sw.angle) * sw.orbitR;
+                ctx.save();
+                ctx.translate(sx, sy);
+                ctx.rotate(sw.angle + Math.PI / 2);
+                ctx.fillStyle = sw.owner === 'left' ? '#e63e2e' : '#3ea88f';
+                ctx.strokeStyle = '#f5d061';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(0, -16);
+                ctx.lineTo(5, 8);
+                ctx.lineTo(0, 14);
+                ctx.lineTo(-5, 8);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            // 劍氣波繪製
+            swordSlashes.forEach(sl => {
+                ctx.save();
+                ctx.translate(sl.x, sl.y);
+                if (sl.vx < 0) ctx.scale(-1, 1);
+                ctx.strokeStyle = sl.glow;
+                ctx.fillStyle = sl.color;
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(0, 0, sl.radius, -Math.PI * 0.42, Math.PI * 0.42);
+                ctx.arc(-10, 0, sl.radius * 0.85, Math.PI * 0.42, -Math.PI * 0.42, true);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            // 星隕火雨繪製
+            meteors.forEach(m => {
+                ctx.save();
+                ctx.fillStyle = '#ea580c';
+                ctx.strokeStyle = '#fef08a';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(m.x, m.y, m.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            // 賢者之球與尾焰繪製
+            balls.forEach(ball => {
+                for (let i = 0; i < ball.trail.length; i++) {
+                    const pt = ball.trail[i];
+                    const ratio = (i + 1) / ball.trail.length;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, ball.radius * ratio * 0.85, 0, Math.PI * 2);
+                    if (ball.fireTimer > 0) {
+                        ctx.fillStyle = `rgba(217, 56, 30, ${ratio * 0.42})`;
+                    } else if (ball.thunderTimer > 0) {
+                        ctx.fillStyle = `rgba(147, 51, 234, ${ratio * 0.42})`;
+                    } else if (ball.parryPowerTimer > 0) {
+                        ctx.fillStyle = `rgba(245, 208, 97, ${ratio * 0.5})`;
+                    } else {
+                        ctx.fillStyle = `rgba(184, 135, 43, ${ratio * 0.34})`;
+                    }
+                    ctx.fill();
+                }
+
+                ctx.save();
+                const grad = ctx.createRadialGradient(
+                    ball.x - ball.radius * 0.3,
+                    ball.y - ball.radius * 0.3,
+                    ball.radius * 0.15,
+                    ball.x,
+                    ball.y,
+                    ball.radius
+                );
+                if (ball.fireTimer > 0) {
+                    grad.addColorStop(0, '#fff7ed');
+                    grad.addColorStop(0.5, '#f97316');
+                    grad.addColorStop(1, '#9a3412');
+                } else if (ball.thunderTimer > 0) {
+                    grad.addColorStop(0, '#faf5ff');
+                    grad.addColorStop(0.5, '#a855f7');
+                    grad.addColorStop(1, '#581c87');
+                } else if (ball.tint === 'phantom') {
+                    grad.addColorStop(0, '#e0f2fe');
+                    grad.addColorStop(0.55, '#38bdf8');
+                    grad.addColorStop(1, '#1e3a8a');
+                } else {
+                    grad.addColorStop(0, '#fffdf5');
+                    grad.addColorStop(0.55, '#e8b94f');
+                    grad.addColorStop(1, '#784c14');
+                }
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = ball.parryPowerTimer > 0 ? '#f5d061' : '#261911';
+                ctx.lineWidth = ball.parryPowerTimer > 0 ? 2.5 : 1.5;
+                ctx.stroke();
+
+                ctx.fillStyle = ball.fireTimer > 0 ? '#ffffff' : '#261911';
+                ctx.font = `900 ${Math.max(10, Math.round(ball.radius * 1.1))}px "Noto Serif TC", serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const bGlyph = ball.fireTimer > 0 ? '火' : (ball.thunderTimer > 0 ? '雷' : (ball.giantTimer > 0 ? '巨' : '丹'));
+                ctx.fillText(bGlyph, ball.x, ball.y + 0.5);
+                ctx.restore();
+            });
+
+            // 落雷閃電線
+            if (lightningBolt) {
+                ctx.save();
+                ctx.strokeStyle = '#f3e8ff';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(lightningBolt.x, 0);
+                ctx.lineTo(lightningBolt.x - 16, lightningBolt.y * 0.45);
+                ctx.lineTo(lightningBolt.x + 14, lightningBolt.y * 0.72);
+                ctx.lineTo(lightningBolt.x, lightningBolt.y);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 衝擊波與靈氣粒子
+            shockwaves.forEach(sw => {
+                ctx.save();
+                ctx.strokeStyle = sw.color;
+                ctx.globalAlpha = Math.max(0, sw.alpha);
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            particles.forEach(p => {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            floatingRunes.forEach(fr => {
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, fr.life * 1.2);
+                ctx.fillStyle = fr.color;
+                ctx.font = '900 18px "Yuji Syuku", "Noto Serif TC", serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(fr.text, fr.x, fr.y);
+                ctx.restore();
+            });
+
+            if (lightningFlash > 0) {
+                ctx.save();
+                ctx.fillStyle = `rgba(233, 213, 255, ${lightningFlash * 0.45})`;
+                ctx.fillRect(0, 0, logicalWidth, logicalHeight);
+                ctx.restore();
+            }
+
+            if (gameState === 'cutscene' && cutsceneData) {
+                drawCutsceneOverlay();
+            }
+
+            ctx.restore();
+        }
+
+        function drawTalismanPaddle(paddle, runeChar, isLeft) {
+            ctx.save();
+            const isParrying = paddle.parryWindow > 0;
+            const isShielded = paddle.shieldTimer > 0;
+            const isParalyzed = paddle.paralyzeTimer > 0;
+            const isSlowed = paddle.timeSlowTimer > 0;
+
+            const realmIdx = getRealmIndex(rallyCombo);
+            if (realmIdx >= 2) {
+                ctx.save();
+                const auraX = paddle.x + paddle.width / 2;
+                const auraY = paddle.y + paddle.height / 2;
+                ctx.translate(auraX, auraY);
+                ctx.rotate(alchemyAngle * (isLeft ? 1.5 : -1.5));
+                ctx.strokeStyle = isLeft ? 'rgba(230, 62, 46, 0.35)' : 'rgba(62, 168, 143, 0.35)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(0, 0, 24 + realmIdx * 4, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            ctx.fillStyle = isParrying ? '#f5d061' : (isParalyzed ? '#7e22ce' : (isSlowed ? '#0284c7' : paddle.color));
+            ctx.strokeStyle = isShielded ? '#ffe082' : '#261911';
+            ctx.lineWidth = isShielded ? 2.5 : 1.5;
+
+            ctx.beginPath();
+            if (ctx.roundRect) {
+                ctx.roundRect(paddle.x, paddle.y, paddle.width, paddle.height, 6);
+            } else {
+                ctx.rect(paddle.x, paddle.y, paddle.width, paddle.height);
+            }
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = isParrying ? '#261911' : '#fff5db';
+            ctx.font = '700 10px "Noto Serif TC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const centerSymbol = isParrying ? '閃' : (isShielded ? '盾' : (isParalyzed ? '麻' : (isSlowed ? '緩' : runeChar)));
+            ctx.fillText(centerSymbol, paddle.x + paddle.width / 2, paddle.y + paddle.height / 2);
+
+            const barX = isLeft ? paddle.x - 6 : paddle.x + paddle.width + 3;
+            const barH = paddle.height;
+            const fillH = barH * Math.min(1, paddle.ultCharge / 100);
+            ctx.fillStyle = 'rgba(38, 25, 17, 0.45)';
+            ctx.fillRect(barX, paddle.y, 3, barH);
+            ctx.fillStyle = paddle.ultCharge >= 100 ? '#f5d061' : (isLeft ? '#e63e2e' : '#3ea88f');
+            ctx.fillRect(barX, paddle.y + (barH - fillH), 3, fillH);
+            ctx.restore();
+        }
+
+        function drawCutsceneOverlay() {
+            const progress = 1 - (cutsceneData.timer / cutsceneData.maxTimer);
+            const isLeft = cutsceneData.scorerSide === 'left';
+            const primaryColor = isLeft ? '#a82419' : '#266b5b';
+            const accentColor = isLeft ? '#f5d061' : '#63e6a4';
+
+            ctx.save();
+            ctx.fillStyle = 'rgba(20, 12, 7, 0.72)';
+            ctx.fillRect(0, 0, logicalWidth, logicalHeight);
+
+            const slideIn = Math.min(1, progress * 4.5);
+            const bannerH = logicalHeight * 0.46;
+            const bannerY = (logicalHeight - bannerH) / 2;
+            const offsetX = (1 - slideIn) * (isLeft ? -logicalWidth * 0.5 : logicalWidth * 0.5);
+
+            ctx.translate(offsetX, 0);
+
+            ctx.fillStyle = '#f5ebd6';
+            ctx.strokeStyle = accentColor;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(0, bannerY + 18);
+            ctx.lineTo(logicalWidth, bannerY - 12);
+            ctx.lineTo(logicalWidth, bannerY + bannerH - 18);
+            ctx.lineTo(0, bannerY + bannerH + 12);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            const emblemX = isLeft ? logicalWidth * 0.22 : logicalWidth * 0.78;
+            const emblemY = logicalHeight / 2;
+
+            ctx.save();
+            ctx.translate(emblemX, emblemY);
+            ctx.rotate(progress * Math.PI * 2);
+            ctx.strokeStyle = primaryColor;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(0, 0, 52, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([8, 6]);
+            ctx.beginPath();
+            ctx.arc(0, 0, 64, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            const charGlyphMap = { sword: '劍', alchemist: '丹', astrologer: '星', thunder: '雷' };
+            ctx.fillStyle = primaryColor;
+            ctx.font = '900 50px "Yuji Syuku", "Noto Serif TC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(charGlyphMap[cutsceneData.charId] || '道', emblemX, emblemY + 2);
+
+            const textX = isLeft ? logicalWidth * 0.58 : logicalWidth * 0.42;
+            ctx.fillStyle = primaryColor;
+            ctx.font = '900 14px "Noto Serif TC", serif';
+            ctx.fillText(cutsceneData.subtitle, textX, bannerY + bannerH * 0.22);
+
+            ctx.fillStyle = '#261911';
+            ctx.font = '900 28px "Yuji Syuku", "Noto Serif TC", serif';
+            ctx.fillText(cutsceneData.charName, textX, bannerY + bannerH * 0.44);
+
+            ctx.fillStyle = '#523a28';
+            ctx.font = '700 14px "Noto Serif TC", serif';
+            ctx.fillText(cutsceneData.quote, textX, bannerY + bannerH * 0.66);
+
+            ctx.fillStyle = primaryColor;
+            ctx.font = '900 19px "Yuji Syuku", serif';
+            ctx.fillText(
+                `${formatChineseNumber(scoreLeft)} 星  對  ${formatChineseNumber(scoreRight)} 星`,
+                textX,
+                bannerY + bannerH * 0.86
+            );
+
+            ctx.restore();
+        }
+
+        // 9. 主動畫迴圈與按鈕事件綁定
+        let lastFrameTime = performance.now();
+
+        function mainLoop(now) {
+            const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+            lastFrameTime = now;
+
+            updatePhysics(dt);
+            drawAlchemicalField();
+
+            requestAnimationFrame(mainLoop);
+        }
+
+        function togglePause() {
+            const t = I18N[currentLang];
+            if (gameState === 'playing') {
+                gameState = 'paused';
+                document.getElementById('statusBanner').textContent = t.statusPaused;
+                updateMainPlayButton();
+            } else if (gameState === 'paused') {
+                gameState = 'playing';
+                document.getElementById('statusBanner').textContent = t.statusPlaying;
+                updateMainPlayButton();
+            }
+        }
+
+        document.getElementById('btnStartOverlay').addEventListener('click', startNewMatch);
+
+        document.querySelectorAll('#leftCharOptions .char-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                leftCharId = btn.getAttribute('data-char');
+                applyLanguage(currentLang);
+                playAlchemicalTone('paddle', 3);
+            });
+        });
+
+        document.querySelectorAll('#rightCharOptions .char-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                rightCharId = btn.getAttribute('data-char');
+                applyLanguage(currentLang);
+                playAlchemicalTone('paddle', 5);
+            });
+        });
+
+        document.getElementById('btnMainPlay').addEventListener('click', () => {
+            if (gameState === 'idle' || gameState === 'gameover') {
+                startNewMatch();
+            } else if (gameState === 'playing' || gameState === 'paused') {
+                togglePause();
+            }
+        });
+
+        document.getElementById('btnMode').addEventListener('click', () => {
+            gameMode = gameMode === 'pvp' ? 'ai' : 'pvp';
+            applyLanguage(currentLang);
+            playAlchemicalTone('paddle', 2);
+        });
+
+        document.getElementById('btnDifficulty').addEventListener('click', () => {
+            difficulty = (difficulty % 3) + 1;
+            applyLanguage(currentLang);
+            playAlchemicalTone('paddle', 4);
+        });
+
+        document.getElementById('btnReset').addEventListener('click', () => {
+            gameState = 'idle';
+            cutsceneData = null;
+            scoreLeft = 0;
+            scoreRight = 0;
+            chaosEnergy = 0;
+            chaosStormTimer = 0;
+            leftPaddle.ultCharge = 0;
+            rightPaddle.ultCharge = 0;
+            const t = I18N[currentLang];
+            document.getElementById('overlayTitle').textContent = t.overlayTitle;
+            document.getElementById('overlayDesc').innerHTML = t.overlayDesc;
+            document.getElementById('btnStartOverlay').textContent = t.btnStart;
+            document.getElementById('overlayScreen').classList.remove('hidden');
+            resetRound(1);
+            applyLanguage(currentLang);
+        });
+
+        document.getElementById('btnMusic').addEventListener('click', () => {
+            initAudioContext();
+            musicEnabled = !musicEnabled;
+            if (musicEnabled && !musicScheduler) startTraditionalMusic();
+            applyLanguage(currentLang);
+        });
+
+        document.getElementById('btnSound').addEventListener('click', () => {
+            initAudioContext();
+            soundEnabled = !soundEnabled;
+            applyLanguage(currentLang);
+            if (soundEnabled) playAlchemicalTone('element');
+        });
+
+        document.getElementById('btnLang').addEventListener('click', () => {
+            applyLanguage(currentLang === 'zh' ? 'jp' : 'zh');
+        });
+
+        window.onload = function () {
+            resizeCanvas();
+            resetRound(1);
+            applyLanguage('zh');
+            requestAnimationFrame(mainLoop);
+        };
+    </script>
+</body>
+</html>
