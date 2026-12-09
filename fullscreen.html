@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24170f">
+<title>文華雅戲・全螢幕遊玩</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#21160f;font-family:serif}.shell{position:relative;width:100%;height:100%;background:#21160f}.game-site{position:absolute;inset:0;width:100%;height:100%;border:0;background:#21160f}.tools{position:absolute;z-index:20;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center}.tool{border:1px solid #f2d27b;border-radius:9px;padding:10px 14px;background:#a52c20;color:#fff6df;font:700 15px serif;box-shadow:0 3px 12px #0008;cursor:pointer}.tool:hover{filter:brightness(1.12)}.tool:focus-visible{outline:3px solid #fff6df;outline-offset:2px}.hint{padding:7px 10px;border-radius:8px;background:#21160fdc;color:#fff6df;font-size:12px}.shell:fullscreen{background:#21160f}.shell:fullscreen .game-site{height:100dvh}@media(max-width:600px){.hint{display:none}.tool{padding:9px 11px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="shell" id="shell">
+  <iframe class="game-site" src="./index.html" title="文華雅戲・華夏十二遊"></iframe>
+  <div class="tools"><span class="hint">按 Esc 退出全螢幕</span><button class="tool" id="fullscreen" type="button">⛶ 進入全螢幕</button></div>
+</div>
+<script>
+const shell=document.getElementById('shell');
+const button=document.getElementById('fullscreen');
+function isFullscreen(){return document.fullscreenElement===shell;}
+function updateButton(){button.textContent=isFullscreen()?'⛶ 退出全螢幕':'⛶ 進入全螢幕';}
+button.addEventListener('click',async()=>{
+  try{
+    if(isFullscreen()) await document.exitFullscreen();
+    else if(shell.requestFullscreen) await shell.requestFullscreen();
+    else { button.textContent='此瀏覽器不支援全螢幕'; }
+  }catch(error){button.textContent='請使用瀏覽器全螢幕功能';}
+});
+document.addEventListener('fullscreenchange',updateButton);
+</script>
+</body>
+</html>
