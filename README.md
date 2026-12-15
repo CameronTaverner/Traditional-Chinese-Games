@@ -22,11 +22,11 @@ After a commit, allow a few minutes for Pages to publish. Check the Pages settin
 4. 神龍穿雲 — collect-and-dodge game
 5. 水墨點睛 — timed target game
 6. 雅韻配對 — matching game
-7. 宮商記音 — sequence memory
+7. 宮商記音 — five-tone sequence memory with six escalating rounds
 8. 九曜守城 — defend the city
 9. 圍棋小局 — five-in-a-row on a nine-line board
 10. 茶道候湯 — timed sequence game
 11. 百步穿楊 — archery accuracy game
-12. 生肖記憶 — zodiac matching game
+12. 生肖記憶 — three preview-and-match chapters covering all twelve zodiac animals
 
 Progress is stored locally in the browser via `localStorage`; no account or server is needed.
