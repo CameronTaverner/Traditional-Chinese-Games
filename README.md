@@ -1,10 +1,10 @@
-# 文華雅戲 — 華夏十二遊
+# 文華雅戲 — 華夏十三遊
 
-A responsive, static browser-game arcade inspired by traditional Chinese culture. The homepage contains twelve games; the original alchemy game is preserved at `code_artifact.html` and launched from the first card.
+A responsive, static browser-game arcade inspired by traditional Chinese culture. The homepage contains thirteen games; the original alchemy game is preserved at `code_artifact.html` and launched from the first card.
 
 ## Play locally
 
-Open `index.html` in a current desktop or mobile browser. The alchemy game is loaded from the neighboring `code_artifact.html`; keep both files together. No build step or package installation is required.
+Open `index.html` in a current desktop or mobile browser. The alchemy game is loaded from the neighboring `code_artifact.html`; keep both files together. Its fullscreen button expands the game canvas; press Esc to return. No build step or package installation is required.
 
 ## Publish with GitHub Pages
 
@@ -28,5 +28,6 @@ After a commit, allow a few minutes for Pages to publish. Check the Pages settin
 10. 茶道候湯 — timed sequence game
 11. 百步穿楊 — archery accuracy game
 12. 生肖記憶 — three preview-and-match chapters covering all twelve zodiac animals
+13. 九霄彈幕 — survive escalating bullet-hell patterns, graze for power, and break the boss formation
 
 Progress is stored locally in the browser via `localStorage`; no account or server is needed.
